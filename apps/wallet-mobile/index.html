@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Read-only companion for preparing and checking native Talva devnet payment requests.">
+<title>Talva Wallet · Devnet</title>
+<link rel="manifest" href="/app.webmanifest">
+<link rel="icon" href="/wallet-192.png">
+<link rel="apple-touch-icon" href="/wallet-192.png">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/wallet.mjs"></script>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><img id="logo" src="/talva-lockup-inverse.svg" width="100" height="33" alt="Talva"><b>Wallet</b></div>
+  <button id="theme" aria-label="Change theme"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+</div></header>
+<main>
+  <div class="bar env"><span class="status">Devnet · Read only</span><span id="connection"></span></div>
+  <nav aria-label="Wallet tools">
+    <button data-view="receive" aria-pressed="true">Receive</button>
+    <button data-view="inspect" aria-pressed="false">Check URI</button>
+    <button data-view="balance" aria-pressed="false">Balance</button>
+  </nav>
+  <section id="receive">
+    <h1>Request TLV<span>.</span></h1>
+    <p>Prepare a test payment request on this device.</p>
+    <div class="card">
+      <div class="bar"><label for="destination">Public address</label><button class="text" id="sample">Use example</button></div>
+      <textarea rows="3" id="destination" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="110" placeholder="tlvdev1…"></textarea>
+      <label for="amount">Amount</label>
+      <div class="value"><input id="amount" type="text" inputmode="decimal" maxlength="30" placeholder="0.00" autocomplete="off"><img src="/coin.svg" width="21" height="21" alt=""><b>TLV</b></div>
+      <button id="generate" class="action">Create QR request</button>
+    </div>
+  </section>
+  <section id="inspect" hidden>
+    <h1>Check a request<span>.</span></h1>
+    <p>Review the exact destination and amount offline.</p>
+    <div class="card">
+      <label for="uri">Talva payment URI</label>
+      <textarea id="uri" rows="5" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="talva:tlvdev1…?atlv=…" maxlength="180"></textarea>
+      <button id="decode" class="action">Inspect request</button>
+    </div>
+  </section>
+  <section id="balance" hidden>
+    <h1>View balance<span>.</span></h1>
+    <p>Enter a public address and the hash from your own devnet initializer. This asks the local node for a balance.</p>
+    <div class="card">
+      <label for="account">Registered address</label>
+      <textarea id="account" rows="3" maxlength="110" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="tlvdev1…"></textarea>
+      <label for="pin">Trusted genesis SHA-256</label>
+      <textarea id="pin" rows="3" maxlength="90" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="64 lowercase hex characters"></textarea>
+      <button id="lookup" class="action">Check local balance</button>
+    </div>
+  </section>
+  <p id="message" role="status"></p>
+  <section id="output" class="card" hidden aria-live="polite">
+    <div class="bar"><h2 id="kind"></h2><button class="text" id="copy" hidden>Copy URI</button></div>
+    <canvas id="qr" hidden aria-label="Test TLV payment request QR code" role="img"></canvas>
+    <div id="total"></div>
+    <code id="detail"></code>
+    <p id="note"></p>
+  </section>
+  <div class="bar tools"><span id="ready">Preparing offline tools…</span><button class="text" id="clear">Clear all</button></div>
+  <details>
+    <summary>How this companion works</summary>
+    <p>Use public test data only. Never paste a recovery phrase or private key. This app cannot sign, submit payments or confirm settlement.</p>
+    <p>A request includes a checksummed devnet address and an amount. It does not authenticate a merchant or carry a genesis hash. Verify the network and recipient independently.</p>
+    <p>Receive and Check URI work offline after installation. Balance requires the matching local node. It reports a node observation without a separate finality proof.</p>
+    <p>The app caches its interface only. Clear all removes inputs and results. Copying a request places its public details on the system clipboard.</p>
+    <p>On a supported browser, choose Install app or Add to Home Screen from the browser menu.</p>
+  </details>
+  <footer>talva-devnet-1 · Chain 771811 · Test TLV only</footer>
+</main>
+<noscript>Enable JavaScript to use these offline tools.</noscript>
+</body></html>

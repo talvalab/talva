@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Talva • Local receive example</title>
+<h1>Read-only address sharing</h1>
+<p>Click Listen, then use the Talva extension on this tab. No wallet signatures.</p>
+<button>Listen</button><p><output></output></p>
+<script type="module">
+import {receiveOnce} from './index.mjs';
+const b=document.querySelector('button'),o=document.querySelector('output');
+b.onclick=async()=>{
+ b.disabled=true;o.textContent='Open Talva Link and confirm in the native dialog.';
+ try{o.textContent='Unverified address: '+await receiveOnce()}
+ catch(e){o.textContent=e.message}
+ finally{b.disabled=false}
+};
+</script></html>

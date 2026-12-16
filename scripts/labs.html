@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<title>Talva Labs · Local verification</title>
+<style>
+:root{font:15px/1.55 system-ui,sans-serif;color:#19191a;background:#f7f7f8;--orange:#ff7300}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}
+main,section,footer{width:min(1170px,92%);margin:auto}
+.top{background:#111113;color:white;padding:32px 0 44px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center}
+img{display:block;width:118px}
+.top header span{font-size:13px;color:#dedede}
+.top header span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;background:var(--orange);border-radius:50%}
+h1{font-size:clamp(32px,5vw,54px);font-weight:570;letter-spacing:-.05em;margin:29px 0 4px;line-height:1.16}
+h1 em{color:var(--orange);font-style:normal}.top p{max-width:72ch;color:#cacacf;font-size:16px}
+.metrics,.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(4,1fr);margin:24px 0}
+.metrics>div,article{background:white;border:1px solid #dfdfe2;border-radius:18px;padding:21px 23px}
+.metrics b{display:block;font-size:34px;line-height:1.18;font-weight:585;letter-spacing:-.048em;margin-bottom:6px}
+.metrics>div{font-size:14px;color:#595961}.metrics b{color:#141416}
+.metrics .release{background:#fff2e8;border-color:#ffdabd}.release b{color:#9d4100}
+h2{font-size:25px;letter-spacing:-.04em;font-weight:580;margin:34px 0 6px}
+main>p{color:#585860;max-width:90ch}
+.grid{counter-reset:number;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:19px}
+article{break-inside:avoid;display:flex;flex-direction:column;gap:10px}
+article b{font-size:19px;letter-spacing:-.035em;font-weight:590}
+article b:before{counter-increment:number;content:counter(number,decimal-leading-zero);color:#77777f;font:12px monospace;margin-right:13px}
+article span{font-size:12px;font-weight:550;color:#136445;background:#e9f8ef;padding:4px 10px;border-radius:20px}
+article span:before{content:"✓ ";font-weight:700}
+article p{max-width:56ch}small{color:#67676d;line-height:1.55;font-size:13px}
+footer{margin:32px auto;padding:18px 0 35px;border-top:1px solid #dedee0;color:#525259}
+footer code{font-size:12px;display:block;overflow-wrap:anywhere;margin:9px 0}
+footer b{color:#131315}
+@media(max-width:815px){.metrics{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.metrics,.grid{gap:10px}.metrics>div,article{padding:16px}.metrics b{font-size:26px}.metrics>div{font-size:12px}.top{padding:21px 0 29px}article b{font-size:17px}article b:before{margin-right:7px}article span{font-size:11px;padding-inline:7px}header{gap:6px;flex-wrap:wrap}}
+@media print{.top{print-color-adjust:exact}article{padding:13px}body{font-size:12px}footer{break-inside:avoid}.grid{display:block}}
+</style></head>
+<body>
+<div class="top"><section>
+<header><img alt="Talva" src="data:image/svg+xml;base64,@MARK@"><span>Private devnet · Talva Labs</span></header>
+<h1>Local verification<em>.</em></h1>
+<p>One fresh network on a single host. Each check below covers a specific behavior. Simulations and test payments have no cash value.</p>
+</section></div>
+<main>
+<div class="metrics">
+<div><b>@COUNT@ / 20</b>Local scenarios passed</div>
+<div><b>@TESTS@</b>Node.js tests passed</div>
+<div><b>4</b>Co-hosted validators</div>
+<div class="release"><b>Blocked</b>@BLOCKED@ open release approvals</div>
+</div>
+<h2>What the checks establish</h2>
+<p>Each card pairs a tested result with its limitations. A passing scenario does not approve the full product, independent security or real-money use.</p>
+<div class="grid">@CARDS@</div>
+</main>
+<footer><b>Public activation remains disabled</b>
+<code>@GATES@</code>
+<small>Run completed @DATE@ · Source and local tests only · No release authorization</small>
+<code>Devnet genesis @PIN@</code></footer>
+</body></html>

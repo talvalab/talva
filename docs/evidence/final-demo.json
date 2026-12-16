@@ -1,0 +1,13 @@
+{
+  "scope": "one disposable four-validator loopback run on final dependency pins",
+  "genesis": "212dbb5ba27bc2d561ab8c7e1a3bc0d9a2a4eac012588218877e3d16282bf9b5",
+  "native_transfer_tx": "de1a4808da9ea7c18862da28382d3e4a9ab62ba6921587a814f01098949f664a",
+  "native_height": 6,
+  "sponsored_revert_tx": "aab3586ee26a4e5a5866cb0806e98da77851d2596483a839861ff4ae0218f5a9",
+  "sponsor_charged_on_revert_anrx": "131891",
+  "test_asset_final_supply_base_units": "99000000",
+  "test_sponsored_fee_anrx": "158318",
+  "devnet_vault_lock_tx": "1d1287ea304b905c1f48667a618a6b400572bb5627dee0ded265407bb65b6f5d",
+  "devnet_vault_cancel_tx": "a0364799d19f30116009883145f942e1ce54cd479d7cd45932d55c1661dbb6da",
+  "devnet_vault_locked_after_cancellation": "0"
+}

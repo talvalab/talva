@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Talva Wallet • Devnet",
+  "version": "0.3.1",
+  "minimum_chrome_version": "123",
+  "description": "Receive and send local development TLV with a native terminal signer. No production funds.",
+  "icons": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"},
+  "permissions": ["storage", "activeTab", "nativeMessaging", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {"service_worker":"worker.mjs","type":"module"},
+  "action": {"default_title":"Talva Wallet","default_popup":"popup.html"},
+  "content_security_policy":{"extension_pages":"script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:19463; base-uri 'none'; frame-ancestors 'none'"}
+}

@@ -1,0 +1,17 @@
+# Bounded test sponsorship
+
+Node 24.24 module, no web listener. Run `node --test services/paymaster/*.test.mjs` at repository root or `npm run demo` inside contracts with the local chain running. Any funded, registered devnet account can sponsor. No mandatory intermediary. No USD oracle or redemption. Terms are example inputs, **not** a market rate or equality of value.
+
+Start from the unsigned array in [the transaction specification](../../protocol/transaction.md). Array element 18 (zero-based) becomes:
+
+    sponsorId.maxTokenCharge.expiryHeight.quoteNonce.numerator.denominator.spreadBps.signature
+
+All numeric fields are minimal unsigned decimal strings. Rate components and charge are positive uint256, others uint64. The signature is 3309 bytes lowercase hex. Sign exactly UTF-8 of `TALVA/sponsor/v1`, one NUL byte, then canonical JSON of the same 19-item body with the first seven fields joined by dots in slot 18 (no trailing dot). ML-DSA-65 pure, no context. Payer subsequently signs the complete body including the sponsor signature. Both signatures bind all fields including genesis, chain, expiry, nonce and calldata. The quote nonce is the sponsor’s ordinary nonce: serialize issuance per sponsor; the first accepted quote consumes it. Concurrent offers are not reservations. Quotes expire with the transaction, cannot be re-priced after signing, and changed local policies cannot revoke issued signatures at consensus.
+
+Max TLV liability in atlv = gas limit × max fee per gas. Exact successful charge in TTUSD base units = ceil(max liability × numerator × (10000 + spreadBps) / (denominator × 10000)). Spread 0–10000 bps. This is a fixed charge at the cap; **not** prorated to actual gas. Payer must explicitly agree. Before user agreement, display this amount, asset contract, conversion rate in base units per atlv, spread, expiry, merchant and amount. The demo automates approval of a fixed test vector only. Refusal to sign does not submit anything.
+
+- `plan(body, policy)`: sponsor-owned inputs pin full registered key-v1 account IDs and active nonces, solvency, chain, deployed runtime hash verified independently, contract, exact recipient, amount and consent limit. Supply only trusted state. No caller-specified policy. Only zero-tip, zero-value calls to the known immutable TTUSD `sponsoredTransfer(address,uint256,address,uint256)` selector and exact ABI are accepted.
+- `quote`: validates and signs with a local disposable sponsor key; `inspect` rechecks policy and signature. The node validates the envelope and quote math but cannot establish issuer legitimacy. Never forward arbitrary calldata to a signer or trust token symbols. Other code including nonstandard returns, transfer taxes and callback/reentrant implementations is excluded by exact bytecode policy, not supported through dynamic adapters.
+- The official contract makes two atomic internal movements without external token callbacks or allowances. Revert: neither leg survives, both nonces consumed and sponsor still pays actual network fee. Invalid/rejected envelope: no settlement. Calling this method without a sponsorship envelope still moves tokens but the caller pays network gas. It is not a waiver.
+
+No persistent signer, rate feed, production key handling, inventory reservations, external endpoint or economic guarantees. Test the real payment path with the [loopback exercise](../../contracts/README.md).

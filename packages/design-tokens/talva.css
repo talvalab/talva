@@ -1,0 +1,25 @@
+:root {
+  color-scheme:light;
+  --paper:#ffffff; --ink:#101010; --panel:#f5f5f5; --faint:#fafafa;
+  /* Orange fills take ink labels. Orange text needs more contrast on white. */
+  --brand:#ff7300; --on-brand:#101010;
+  --accent:#ac4000; --accent-display:#ec6000; --accent-wash:#fff0e4;
+  --gain:#286345; --loss:#a23d42;
+  --hair:#d4d4d4; --muted:#525252; --wash:#e5e5e5; --reverse:#ffffff;
+  --edge:clamp(20px,5vw,90px); --width:1290px; --radius:18px;
+  --text:system-ui,"Noto Sans","DejaVu Sans",sans-serif;
+  --mono:ui-monospace,Consolas,"Liberation Mono",monospace;
+  accent-color:var(--accent);
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --paper:#101010; --ink:#ffffff; --panel:#171717; --faint:#111111;
+  --accent:#ff8a32; --accent-display:var(--brand); --accent-wash:#351e0d;
+  --gain:#9bceaa; --loss:#f4a2a7;
+  --hair:#404040; --muted:#bdbdbd; --wash:#292929; --reverse:#101010;
+}
+::selection {background:var(--brand);color:var(--on-brand)}
+:focus-visible {outline:2px solid var(--accent);outline-offset:5px}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {transition:none!important; animation:none!important;scroll-behavior:auto!important}
+}

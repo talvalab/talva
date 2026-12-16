@@ -1,0 +1,27 @@
+// Explicit local-only opt-in. Never run as part of startup or the issuer demo.
+import {Interface,concat} from 'ethers';
+import assert from 'node:assert/strict';
+import {Devnet,devKey,handle} from '../../packages/sdk/index.ts';
+import {compile} from '../compile.mjs';
+const c=await Devnet.connect(process.env.TALVA_RPC,process.env.TALVA_GENESIS);
+const owner=devKey(),beneficiary=devKey();
+const artifact=compile(true),abi=new Interface(artifact.abi);
+for(const key of [owner,beneficiary])assert.equal((await c.sendDev(key,{kind:'register'})).status,'success');
+const initial=BigInt((await c.account(owner.id)).balance);
+const amount='1000000000000000000';
+const data=concat(['0x'+artifact.bytecode,abi.encodeDeploy([handle(beneficiary.id),amount,3600,0])]).slice(2);
+const create=await c.sendDev(owner,{kind:'evm-create',value:amount,data});
+assert.equal(create.status,'success');
+const to=create.contractAddress;
+assert.match(to,/^0x[0-9a-f]{40}$/);
+const locked=async()=>(await c.get('/v1/contracts/'+to)).balance;
+assert.equal(await locked(),amount);
+const action=(key,name)=>c.sendDev(key,{kind:'evm-call',to,data:abi.encodeFunctionData(name).slice(2)});
+assert.equal((await action(beneficiary,'claim')).status,'reverted');
+assert.equal(await locked(),amount);
+const cancel=await action(owner,'cancel');
+assert.equal(cancel.status,'success');
+assert.equal(await locked(),'0');
+assert.equal(initial-BigInt((await c.account(owner.id)).balance),BigInt(create.fee)+BigInt(cancel.fee));
+assert.equal((await action(owner,'cancel')).status,'reverted');
+console.log(JSON.stringify({devnetVault:to,initialLock:create.txId,cancellation:cancel.txId,lockedAfterCancel:await locked()}));

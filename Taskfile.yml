@@ -1,0 +1,32 @@
+version: '3'
+tasks:
+  doctor:
+    cmds: [make doctor]
+  bootstrap:
+    cmds: [make bootstrap]
+  build:
+    cmds: [make build]
+  test:
+    cmds: [make test]
+  devnet:up:
+    cmds: [make devnet-up]
+  devnet:status:
+    cmds: [make devnet-status]
+  devnet:down:
+    cmds: [python3 scripts/devnet.py down]
+  demo:
+    cmds: [make demo]
+  wallet:dev:
+    cmds: [make wallet-dev]
+  site:dev:
+    cmds: [make site-dev]
+  owner:dev:
+    cmds: [make owner-dev]
+  security:check:
+    cmds: [make security-check]
+  economics:simulate:
+    cmds: [make economics-simulate]
+  bench:
+    cmds: [make bench]
+  release:check:
+    cmds: [make release-check]

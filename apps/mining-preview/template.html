@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-@@HASH@@'">
+<link rel="icon" href="@@MARK@@">
+<title>Talva Mining</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#overview" aria-label="Talva Mining home"><img class="darklogo" alt="Talva" src="@@DARK@@"><img class="lightlogo" alt="Talva" src="@@LIGHT@@"><span>Mining</span></a>
+    <nav aria-label="Main">
+      <a href="#overview"><i data-icon="grid"></i>Overview</a>
+      <a href="#split"><i data-icon="split"></i>Reward split</a>
+      <a href="#costs"><i data-icon="calc"></i>Calculator</a>
+    </nav>
+    <div class="right"><span class="status">Devnet demo</span><button class="plain theme" id="theme" aria-label="Switch theme"><i data-icon="sun"></i></button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <h1 id="title">Mining overview</h1>
+    <div class="selectbox"><i data-icon="box"></i><select id="round" aria-label="Recorded round"><option value="0">Round 01</option><option value="1">Round 02</option></select><i data-icon="down"></i></div>
+  </div>
+  <div id="loading" role="status">Checking recorded work…</div>
+  <section id="panel-overview" class="grid" hidden>
+    <article class="card hero">
+      <div class="art"><canvas id="mesh" width="1580" height="640"></canvas><img class="coin" src="@@COIN@@" alt=""></div>
+      <div class="heroBody">
+        <div class="eyebrow">Your reward <button class="plain" id="mask" aria-label="Hide reward"><i data-icon="eye"></i></button></div>
+        <div class="amount" id="reward"></div>
+        <div class="metrics">
+          <div><b id="accepted"></b><span>Accepted shares</span></div>
+          <div><b id="portion"></b><span>Contribution</span></div>
+        </div>
+        <div class="actions">
+          <a class="primary" href="#split"><i data-icon="split"></i>Split reward</a>
+          <button class="ghost" id="proof"><i data-icon="shield"></i>View proof</button>
+        </div>
+      </div>
+    </article>
+    <article class="card allocation">
+      <div class="cardHead"><h2>Reward split</h2><a href="#split" class="iconlink" aria-label="Edit reward split"><i data-icon="edit"></i></a></div>
+      <div class="pieRow">
+        <div id="summaryRing" class="donut"></div>
+        <div id="summaryLegend" class="legend"></div>
+      </div>
+      <div class="cardTail"><span><i data-icon="route"></i><span id="routeCount"></span></span><a href="#split">Edit split <i data-icon="right"></i></a></div>
+    </article>
+    <article class="card activity">
+      <div class="cardHead"><h2>Share activity</h2>
+        <div class="switch" role="group" aria-label="Chart mode">
+          <button aria-pressed="true" id="cumulative">Cumulative</button><button id="interval" aria-pressed="false">Interval</button>
+        </div>
+      </div>
+      <div class="chartMeta" id="chartMeta"></div>
+      <div id="chart" tabindex="0" role="img" aria-label="Accepted shares per worker by hash attempt. Use arrow keys to inspect data."></div>
+      <div class="chartAxis"><span>Hash attempts per worker</span><span>7,500 attempts</span></div>
+    </article>
+    <article class="card workers">
+      <div class="cardHead"><h2>Workers <span class="tag">3</span></h2><span class="secondary" id="allShares"></span></div>
+      <div id="workers"></div>
+      <div class="cardTail"><span>Total reward</span><strong id="budget"></strong></div>
+    </article>
+  </section>
+  <section id="panel-split" class="grid secondaryGrid" hidden>
+    <article class="card editor">
+      <div class="cardHead"><h2>Set your percentages</h2><button id="reset" class="link"><i data-icon="reset"></i>Reset</button></div>
+      <p class="description">Plan where your test TLV would go after a payout.</p>
+      <div id="editor"></div>
+      <div class="balance"><span id="balance" role="status"></span><button class="link" id="equalize">Split equally</button></div>
+    </article>
+    <article class="card review">
+      <div class="cardHead"><h2>Split preview</h2><span class="tag workerName"></span></div>
+      <div class="donut large" id="previewRing"></div>
+      <div class="previewRows" id="previewRows"></div>
+      <button class="primary full" id="apply">Review split<i data-icon="right"></i></button>
+      <p class="small">Local plan only. No assets will move.</p>
+    </article>
+  </section>
+  <section id="panel-costs" class="grid secondaryGrid" hidden>
+    <article class="card inputs">
+      <div class="cardHead"><h2>Operating costs</h2><button id="defaults" class="link"><i data-icon="reset"></i>Reset</button></div>
+      <p class="description">Estimate costs for a device earning the selected reward. All inputs are hypothetical.</p>
+      <div class="fieldGrid">
+        <label>Power draw<span><input id="watts" value="200" inputmode="decimal" maxlength="10"><em>W</em></span></label>
+        <label>Run time<span><input id="hours" value="10" inputmode="decimal" maxlength="10"><em>hours</em></span></label>
+        <label>Electricity rate<span><input id="tariff" value="0.25" inputmode="decimal" maxlength="10"><em>GEL/kWh</em></span></label>
+        <label>Other costs<span><input id="other" value="0.10" inputmode="decimal" maxlength="10"><em>GEL</em></span></label>
+      </div>
+      <div class="priceBox">
+        <div class="between"><label for="price">Scenario price per TLV</label><b id="priceValue"></b></div>
+        <input type="range" min="0" max="100" value="35" id="price">
+        <div class="between small"><span>0 GEL</span><span>1.00 GEL</span></div>
+      </div>
+      <p class="small inline"><i data-icon="info"></i>Test TLV has no cash value. Prices are illustrative.</p>
+    </article>
+    <article class="card costReview">
+      <div class="cardHead"><h2>Scenario</h2><span class="tag workerName"></span></div>
+      <div id="result" aria-live="polite"></div>
+    </article>
+  </section>
+  <footer><span><i data-icon="database"></i>Local replay · Test TLV only</span><button class="link" id="about"><i data-icon="info"></i>About this demo</button></footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="cardHead"><h2 id="sheetTitle"></h2><button class="iconlink" id="close" aria-label="Close"><i data-icon="x"></i></button></div>
+  <div id="content"></div><div id="buttons"></div>
+</dialog>
+<noscript>Enable JavaScript to open this offline preview.</noscript>
+<script type="module">@@SCRIPT@@</script>
+</body></html>

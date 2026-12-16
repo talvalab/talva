@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Talva Wallet · Devnet</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/48.png" alt="" width="32" height="32">
+    <strong>TALVA</strong><span class="product">Wallet</span>
+    <span class="tag">Devnet</span>
+    <button id="theme" aria-label="Switch theme" title="Switch theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+    </button>
+  </header>
+  <main>
+    <section id="link">
+      <div class="art" aria-hidden="true">
+        <div class="orbit"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <img src="icons/128.png" width="64" height="64" alt="">
+      </div>
+      <h1>Link your wallet</h1>
+      <p>Use the code from your desktop companion. Enter your passphrase only in the terminal.</p>
+      <form id="pair" autocomplete="off">
+        <label for="code">Temporary session code</label>
+        <input id="code" maxlength="32" pattern="[0-9a-f]{32}" required autocomplete="off" spellcheck="false"
+               autocapitalize="off" title="32 lowercase hexadecimal characters" placeholder="Paste your 32-character code">
+        <button class="primary">Connect</button>
+      </form>
+      <details>
+        <summary>How to pair</summary>
+        <p>Start the local companion with this extension ID and a registered vault. Verify the ID in the terminal before pasting the session code.</p>
+        <code id="identifier"></code>
+      </details>
+    </section>
+    <p role="status" id="status"></p>
+    <section id="home" hidden>
+      <div class="balance">
+        <div class="row">
+          <span>Available balance</span>
+          <button id="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11A8 8 0 1 0 18 17M20 5v6h-6"/></svg>Refresh</button>
+        </div>
+        <div class="value"><b id="amount"></b> TLV</div>
+        <div class="row meta">
+          <span>Block <span id="height"></span></span>
+          <span>Genesis <span id="pin"></span></span>
+        </div>
+      </div>
+      <nav aria-label="Transfer type">
+        <button id="receive" aria-controls="inbound" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19M5 7v12h12"/></svg>Receive
+        </button>
+        <button id="send" aria-controls="outbound" aria-pressed="false" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M19 17V5H7"/></svg>Send
+        </button>
+      </nav>
+      <div id="inbound">
+        <div class="row"><strong>Devnet address</strong><button id="copy">Copy address</button></div>
+        <code id="address"></code>
+        <p class="hint">Verify this address in your terminal before sharing it.</p>
+        <p role="status" id="copy-status"></p>
+      </div>
+      <form id="outbound" hidden autocomplete="off">
+        <label for="to">Recipient address</label>
+        <textarea rows="2" maxlength="81" spellcheck="false" autocapitalize="off" id="to" required placeholder="tlvdev1…"></textarea>
+        <label for="value">Amount in TLV</label>
+        <input inputmode="decimal" maxlength="79" required id="value" placeholder="0.00">
+        <div class="row cost"><span>Maximum fee</span><span id="fee"></span></div>
+        <button id="review" class="primary" disabled>Review in terminal</button>
+      </form>
+      <code id="hash" aria-label="Transaction ID" hidden></code>
+    </section>
+    <button id="forget" hidden>Forget session</button>
+    <details id="public">
+      <summary>Separate Windows link</summary>
+      <p>Shares the public address paired in Windows, which may differ from this wallet. Check the site and address in the native prompt.</p>
+      <code id="origin"></code>
+      <button id="share" disabled>Share address once</button>
+      <p role="status" id="share-status"></p>
+    </details>
+  </main>
+  <footer><span>talva-devnet-1</span>Test TLV only</footer>
+  <script type="module" src="popup.mjs"></script>
+</body>
+</html>

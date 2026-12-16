@@ -1,0 +1,13 @@
+[
+  {"id":"L1-PROTOCOL","status":"not_approved","evidence_required":"reviewed PQ entrypoint coverage, staking, recovery, recovery from partitions, security and economic invariants"},
+  {"id":"INDEPENDENT-AUDIT","status":"not_approved","evidence_required":"independent findings, remediations and accepted risks"},
+  {"id":"INDEPENDENT-OPERATORS","status":"not_approved","evidence_required":"operator identities, separate infrastructures, reviewed genesis and reproducible rehearsal"},
+  {"id":"WALLET-RELEASE","status":"not_approved","evidence_required":"real Windows validation, reviewed updater and signed installer"},
+  {"id":"PRODUCTION-SECURITY","status":"not_approved","evidence_required":"signed artifacts, key ceremonies, offline recovery, monitored infrastructure and rehearsed safe rollover"},
+  {"id":"BUSINESS-REVIEW","status":"not_approved","evidence_required":"allocations, treasury signers, company metadata and legal/branding review"},
+  {"id":"WEB3-WALLET","status":"not_approved","evidence_required":"independent application origin and signer review, real wallet clients, approval denial and finalized action evidence"},
+  {"id":"SHIELDED-ASSETS","status":"not_approved","evidence_required":"reviewed proof verifier and wallet recovery, immutable shielded-only semantics, privacy of fee and observation paths, and independent capacity measurements"},
+  {"id":"LIVE-BRIDGE","status":"not_approved","evidence_required":"verified finality and custody on both chains, immutable route identity, recovery and audit evidence"},
+  {"id":"REAL-STABLECOIN","status":"not_approved","evidence_required":"independently verified issuer, reserves, redemption, reconciliation and signed control policies"},
+  {"id":"PUBLIC-ACTIVATION","status":"not_approved","evidence_required":"explicit owner authorization with exact production infrastructure and manifest"}
+]

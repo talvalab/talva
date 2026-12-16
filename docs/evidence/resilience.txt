@@ -1,0 +1,4 @@
+isolated development data: /tmp/neuron-build/.local/devnet-8dlditha
+neuron-devnet-1 91c103f0ec1b905485d8212259f8a2e8ce42c00ed5e16192a74d23bc5795ee99
+{"chain": "neuron-devnet-1", "validator_heights": [2, 2, 2, 2]}
+{"network": "neuron-devnet-1", "scope": "four separate signer processes on shared host", "duplicate_signer_refused": true, "height_before_stop": 2, "rejoined_checkpoint": 4, "matching_block_hash": "AA737646E716F987787A3211671A21109800E88FB93E2666CD891168761D4F7D", "validators": 4}

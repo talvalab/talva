@@ -1,0 +1,22 @@
+name: Feature proposal
+description: Propose an ecosystem change with a concrete acceptance test.
+title: "[Proposal]: "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: User goal and scope
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Trust boundary and failure cases
+      description: What must remain private? What must be rejected or shown as unavailable?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Development acceptance evidence
+      description: Describe the disposable fixture, test commands and expected result.

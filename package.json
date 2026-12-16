@@ -1,0 +1,13 @@
+{
+  "name": "talva-monorepo",
+  "private": true,
+  "version": "0.1.0-dev",
+  "description": "TALVA local engineering repository",
+  "engines": {"node": ">=24.24.0 <25"},
+  "scripts": {
+    "site:dev": "node apps/site/server.mjs",
+    "sites:dev": "node apps/site/sites-dev.mjs",
+    "devnet:proof": "node scripts/live-proof.mjs",
+    "verify": "python3 scripts/check.py"
+  }
+}

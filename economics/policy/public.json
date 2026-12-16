@@ -1,0 +1,62 @@
+{
+  "en": {
+    "title": "Proposed TLV economics",
+    "summary": "Fixed genesis supply. Fees apply to retained network fees only, never the transferred principal. Company fee destination: Neuronix LTD (development role only, no production address).",
+    "allocations": [
+      {
+        "id": "security",
+        "label": "Security and staking reserve",
+        "tlv": "500000000",
+        "bps": 5000
+      },
+      {
+        "id": "ecosystem",
+        "label": "Ecosystem treasury",
+        "tlv": "200000000",
+        "bps": 2000
+      },
+      {
+        "id": "founder",
+        "label": "Founder",
+        "tlv": "100000000",
+        "bps": 1000
+      },
+      {
+        "id": "company",
+        "label": "Neuronix LTD",
+        "tlv": "100000000",
+        "bps": 1000
+      },
+      {
+        "id": "community",
+        "label": "Community programs",
+        "tlv": "100000000",
+        "bps": 1000
+      }
+    ],
+    "fees": [
+      {
+        "id": "rewards",
+        "label": "Validator and delegator pool",
+        "bps": 7000
+      },
+      {
+        "id": "company",
+        "label": "Neuronix LTD",
+        "bps": 1000
+      },
+      {
+        "id": "ecosystem",
+        "label": "Ecosystem treasury",
+        "bps": 1000
+      },
+      {
+        "id": "burn",
+        "label": "Protocol burn",
+        "bps": 1000
+      }
+    ],
+    "company_destination": "dev-only:company-revenue",
+    "policy_sha256": "d4c2690881d1bbaa43c1bce8d062b7f8ca61620104c141650fdba42ca2ab32c3"
+  }
+}

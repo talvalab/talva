@@ -1,0 +1,58 @@
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--paper:#0f0f10;--card:#19191b;--ink:#fafafa;--muted:#aaaab0;--border:#303033;--well:#121214;--orange:#ff7300;--text:#ff923f;--error:#ffaaa4}
+:root[data-theme=light]{color-scheme:light;--paper:#f7f7f8;--card:white;--ink:#111;--muted:#626267;--border:#dfdfe4;--well:#f7f7f8;--text:#a53e00;--error:#af2525}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif;letter-spacing:-.016em;background:var(--paper)}
+main,header>.bar{width:min(calc(100% - 36px),492px);margin:0 auto}
+main{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.bar,.brand,.value,.status,.action{display:flex;align-items:center}
+.bar{justify-content:space-between;gap:12px}
+header{padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--border)}
+header>.bar{height:71px}
+.brand{gap:13px;line-height:20px}
+.brand b{border-left:1px solid var(--border);font-size:18px;letter-spacing:-.04em;font-weight:550;padding-left:13px}
+button,textarea,input{color:inherit;font:inherit;letter-spacing:inherit}
+button{cursor:pointer;font-weight:545;background:none;border:0;padding:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+#theme{display:grid;place-items:center;background:var(--card);border-radius:50%;width:39px;height:39px;border:1px solid var(--border)}
+.status{gap:9px}
+.status:before{content:"";height:7px;width:7px;background:var(--orange);box-shadow:0 0 0 4px #ff73001c;border-radius:50%}
+.env,.tools,footer{font-size:12px;font-weight:470;color:var(--muted)}
+.env{margin:23px 2px 16px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+nav button{height:43px;color:var(--muted);font-size:14px;border-radius:11px}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,8vw,40px);line-height:1.16;font-weight:600;letter-spacing:-.058em;margin:27px 0 7px}
+h1 span{color:var(--orange)}
+h2{font-size:17px;line-height:1.35;font-weight:585;letter-spacing:-.035em}
+p{color:var(--muted);font-size:14px}
+.card{border:1px solid var(--border);background:var(--card);padding:20px 21px;border-radius:20px;margin-top:22px}
+label{font-size:14px;font-weight:510}
+.text{color:var(--text);font-size:13px;padding:7px 0}
+textarea,.value{display:block;width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--well);margin:9px 0 17px}
+textarea,code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+textarea{resize:vertical;word-break:break-all}
+.value{display:flex;gap:8px;padding:10px 15px}
+.value input{background:none;border:0;flex:1;font-size:23px;font-weight:530;line-height:1.5;width:100%;outline:0;font-variant-numeric:tabular-nums}
+.value:focus-within{outline:2px solid var(--text);outline-offset:2px}
+.action{justify-content:center;width:100%;background:var(--orange);color:#0d0d0e;border-radius:12px;height:50px;font-weight:630;margin-top:22px}
+.action:hover{background:#ff8930}
+.action:disabled{opacity:.6;cursor:wait}
+#message{color:var(--error);margin:15px 3px 0;overflow-wrap:anywhere}
+#message:empty{display:none}
+#qr{width:min(238px,100%);display:block;height:auto;margin:14px auto;background:white;image-rendering:pixelated}
+#total{font-size:28px;font-weight:580;letter-spacing:-.047em;margin:12px 0 7px;overflow-wrap:anywhere}
+#detail{display:block;word-break:break-all;font-size:13px}
+#note{margin-top:16px;font-size:13px;border-top:1px solid var(--border);padding-top:12px}
+.tools{margin:11px 4px 17px}
+details{border-block:1px solid var(--border);padding:13px 2px}
+summary{cursor:pointer;font-weight:500;font-size:14px}
+details p{margin:14px 0 0;font-size:13px}
+footer{margin:23px 0;text-align:center}
+@media(max-width:370px){
+ main,header>.bar{width:calc(100% - 24px)}
+ .card{padding:14px}
+ nav button{font-size:13px}
+ textarea{font-size:13px}
+}

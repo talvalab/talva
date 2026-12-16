@@ -1,0 +1,15 @@
+.git
+**/.build
+**/.data
+**/node_modules
+**/__pycache__
+**/.cache
+**/target
+.local
+**/*.pem
+**/*.key
+**/priv_validator_key.json
+**/priv_validator_state.json
+**/node_key.json
+.env
+.env.*

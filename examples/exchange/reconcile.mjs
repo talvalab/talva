@@ -1,0 +1,15 @@
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { Devnet, integer } from '../../packages/sdk/index.ts';
+import { credit, reconcile } from './ledger.mjs';
+process.umask(0o077);
+const [path, txId, recipient, value, db] = process.argv.slice(2);
+if(!path || !db || (value!=='any'&&!/^[1-9][0-9]{0,77}$/.test(value??''))) throw Error('Usage: node examples/exchange/reconcile.mjs <pinned-genesis-file> <tx-id> <full-recipient-id> <atlv|any> <db>');
+const genesis=readFileSync(path,'utf8').trim();
+assert(/^[0-9a-f]{64}$/.test(genesis),'Expected pinned application genesis digest');
+if(value!=='any')integer(value,256);
+const nodes=await Promise.all([18545,18555].map(port=>Devnet.connect('http://127.0.0.1:'+port,genesis)));
+for(const node of nodes) await node.account(recipient);
+const observed=await Promise.all(nodes.map(n=>n.wait(txId)));
+const item=reconcile({genesis,txId,recipient,value:value==='any'?null:value},observed);
+console.log(JSON.stringify({new_credit:credit(db,item), ...item, scope:'two local devnet RPCs; not an independent proof'},null,2));

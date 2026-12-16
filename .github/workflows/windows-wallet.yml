@@ -1,0 +1,142 @@
+name: Windows wallet devnet package
+on:
+  push:
+    paths:
+      - 'apps/wallet-desktop/**'
+      - 'packages/sdk/**'
+      - '.github/workflows/windows-wallet.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-wallet-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-test-package:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Verify official Node Windows x64 package and bundled notices
+        run: |
+          $version = '24.24.0'
+          $archive = Join-Path $env:RUNNER_TEMP "node-v$version-win-x64.zip"
+          $expected = '97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc'
+          Invoke-WebRequest -Uri "https://nodejs.org/dist/v$version/node-v$version-win-x64.zip" -OutFile $archive -MaximumRetryCount 2
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash.ToLowerInvariant() -cne $expected) {
+            throw 'Node Windows archive digest mismatch'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $env:RUNNER_TEMP
+          $dist = Join-Path $env:RUNNER_TEMP "node-v$version-win-x64"
+          $exe = Join-Path $dist 'node.exe'
+          $license = Join-Path $dist 'LICENSE'
+          if (!(Test-Path -LiteralPath $exe -PathType Leaf) -or !(Test-Path -LiteralPath $license -PathType Leaf)) {
+            throw 'Official Node archive is missing the runtime or its license'
+          }
+          $actual = & $exe --version
+          if ($LASTEXITCODE -or $actual -cne "v$version") {throw 'Official Node executable version mismatch'}
+          "TALVA_NODE_WIN_DIST=$dist" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Fetch exact OpenSSL source and verify pinned digest
+        run: |
+          $version = '3.5.10'
+          $archive = Join-Path $env:RUNNER_TEMP "openssl-$version.tar.gz"
+          $expected = '809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03'
+          $uri = "https://github.com/openssl/openssl/releases/download/openssl-$version/openssl-$version.tar.gz"
+          Invoke-WebRequest -Uri $uri -OutFile $archive
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash.ToLowerInvariant() -cne $expected) {
+            throw 'OpenSSL source digest mismatch'
+          }
+          tar.exe -xzf $archive -C $env:RUNNER_TEMP
+          if ($LASTEXITCODE) {throw 'Failed to unpack OpenSSL source'}
+      - name: Build and test on Windows x64
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) {throw 'MSVC x64 toolchain is unavailable'}
+          $toolchain = Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
+          $lines = & cmd.exe /d /c ('call "' + $toolchain + '" >nul && set')
+          if ($LASTEXITCODE) {throw 'Could not load MSVC environment'}
+          foreach ($line in $lines) {
+            if ($line -match '^([^=]+)=(.*)$') {[Environment]::SetEnvironmentVariable($Matches[1],$Matches[2],'Process')}
+          }
+          $prefix = Join-Path $env:RUNNER_TEMP 'verified-openssl-x64'
+          Push-Location (Join-Path $env:RUNNER_TEMP 'openssl-3.5.10')
+          try {
+            perl Configure VC-WIN64A no-asm --prefix=$prefix --openssldir="$prefix\ssl"
+            if ($LASTEXITCODE) {throw 'OpenSSL configure failed'}
+            nmake /nologo
+            if ($LASTEXITCODE) {throw 'OpenSSL build failed'}
+            nmake /nologo install_sw
+            if ($LASTEXITCODE) {throw 'OpenSSL install failed'}
+          } finally {Pop-Location}
+          $env:OPENSSL_ROOT_DIR = $prefix
+          $project = Join-Path $env:GITHUB_WORKSPACE 'apps\wallet-desktop'
+          $caller = (Get-Location).Path
+          & (Join-Path $project 'build.ps1')
+          if ((Get-Location).Path -cne $caller) {throw 'Wallet build changed the caller directory'}
+          pwsh -NoLogo -NoProfile -STA -File (Join-Path $project 'desktop.ps1') -SmokeTest
+          if ($LASTEXITCODE) {throw 'Windows WPF smoke test failed'}
+      - name: Assemble private unsigned devnet ZIP
+        run: |
+          $project = Join-Path $env:GITHUB_WORKSPACE 'apps\wallet-desktop'
+          Push-Location $project
+          try {
+            npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+            if ($LASTEXITCODE) {throw 'Locked QR dependency could not be installed'}
+          } finally {Pop-Location}
+          $stage = Join-Path $env:RUNNER_TEMP 'Talva-Wallet-Windows-x64-Devnet'
+          $app = Join-Path $stage 'apps\wallet-desktop'
+          New-Item -ItemType Directory -Path $app,"$app\.build","$app\runtime","$stage\packages\sdk","$stage\notices" | Out-Null
+          foreach ($file in 'Launch-Wallet.cmd','desktop.ps1','desktop.xaml','wallet.ts','README.md','WINDOWS-ACCEPTANCE.md','RECOVERY-DRILL.md','package.json') {
+            Copy-Item -LiteralPath "$project\$file" -Destination $app
+          }
+          Copy-Item -LiteralPath "$project\node_modules" -Destination "$app\node_modules" -Recurse
+          Copy-Item -LiteralPath "$project\.build\talva-wallet.exe","$project\.build\libcrypto-3-x64.dll" -Destination "$app\.build"
+          Copy-Item -LiteralPath (Join-Path $env:TALVA_NODE_WIN_DIST 'node.exe') -Destination "$app\runtime"
+          Copy-Item -LiteralPath (Join-Path $env:TALVA_NODE_WIN_DIST 'LICENSE') -Destination "$stage\notices\Node-LICENSE"
+          Copy-Item -LiteralPath "$env:RUNNER_TEMP\openssl-3.5.10\LICENSE.txt" -Destination "$stage\notices\OpenSSL-LICENSE"
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'packages\sdk\index.ts') -Destination "$stage\packages\sdk"
+          foreach ($notice in 'LICENSE','THIRD_PARTY_NOTICES.md') {
+            Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE $notice) -Destination $stage
+          }
+          Write-Output "Source commit: $env:GITHUB_SHA" | Set-Content -Encoding utf8 "$stage\BUILD.txt"
+          & "$app\runtime\node.exe" "$app\wallet.ts" --dialog help
+          if ($LASTEXITCODE) {throw 'Staged wallet cannot start'}
+          & "$app\.build\talva-wallet.exe" --dialog-resource-test
+          if ($LASTEXITCODE) {throw 'Staged native signer cannot start'}
+          $zip = Join-Path $env:RUNNER_TEMP 'Talva-Wallet-Windows-x64-Devnet.zip'
+          # Compress-Archive skips hidden entries; tar.exe includes the .build subtree.
+          tar.exe -a -cf $zip -C $env:RUNNER_TEMP (Split-Path $stage -Leaf)
+          if ($LASTEXITCODE) {throw 'Failed to archive wallet'}
+          $entries = tar.exe -tf $zip
+          if ($LASTEXITCODE -or !($entries -match '/\.build/talva-wallet\.exe$')) {throw 'Archive is missing the signer'}
+          $extracted = Join-Path $env:RUNNER_TEMP 'Talva wallet extracted verification'
+          New-Item -ItemType Directory -Path $extracted | Out-Null
+          tar.exe -xf $zip -C $extracted
+          if ($LASTEXITCODE) {throw 'Failed to extract wallet for verification'}
+          $installed = Join-Path $extracted 'Talva-Wallet-Windows-x64-Devnet\apps\wallet-desktop'
+          & (Join-Path $installed 'runtime\node.exe') (Join-Path $installed 'wallet.ts') --dialog help
+          if ($LASTEXITCODE) {throw 'Extracted Node wallet cannot start'}
+          & (Join-Path $installed '.build\talva-wallet.exe') --dialog-resource-test
+          if ($LASTEXITCODE) {throw 'Extracted native signer cannot start'}
+          pwsh -NoLogo -NoProfile -STA -File (Join-Path $installed 'desktop.ps1') -SmokeTest
+          if ($LASTEXITCODE) {throw 'Extracted WPF smoke test failed'}
+          $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash.ToLowerInvariant()
+          "$digest  $(Split-Path $zip -Leaf)" | Set-Content -Encoding ascii "$zip.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: talva-wallet-windows-x64-devnet
+          path: |
+            ${{ runner.temp }}/Talva-Wallet-Windows-x64-Devnet.zip
+            ${{ runner.temp }}/Talva-Wallet-Windows-x64-Devnet.zip.sha256
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split TLV · Talva Pay</title>
+<meta name="description" content="Review an atomic distribution of test TLV to two to eight recipients. Calculate equal, custom, percentage and work-based shares with one call fee.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/brand/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/split/split.css">
+<script type="module" src="/split/split.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a id="home" href="/#pay"><img alt="TALVA" id="wordmark" src="/brand/talva-lockup.svg" width="115" height="37"><span>Pay</span></a>
+  <nav><a href="/#wallet">Wallet</a><a href="/explorer/">TalvaScan</a><a href="/#docs/checkout">Guide</a></nav>
+  <div class="network">Local devnet</div>
+  <button id="theme" class="icon" aria-label="Switch theme"><svg viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button>
+</div></header>
+<main class="wrap">
+  <section class="heading">
+    <div class="kicker">Talva Pay / Split</div>
+    <h1>Split payment<span>.</span></h1>
+    <p>Send test TLV to up to eight addresses in one atomic call.</p>
+  </section>
+  <div class="layout">
+    <section id="composer" aria-label="Split settings">
+      <div class="modes" role="group" aria-label="Distribution method">
+        <button data-mode="equal">Equal</button><button data-mode="exact">Amounts</button><button data-mode="percent">Percent</button><button data-mode="work">Work shares</button>
+      </div>
+      <div id="work" hidden>
+        <div class="between"><strong id="verified">Share calculator</strong><button id="import" class="text">Verify round</button></div>
+        <p id="proofNote">Use accepted shares of equal difficulty. Typed counts are estimates.</p>
+      </div>
+      <div id="budgetBox">
+        <label for="budget">Total to split</label>
+        <div class="inputTotal"><input id="budget" inputmode="decimal" autocomplete="off" maxlength="38" value="12" placeholder="0"><strong><img src="/brand/coin.svg" alt="" width="24" height="24">TLV</strong></div>
+      </div>
+      <div class="between people"><h2>Recipients <small id="count"></small></h2><button id="clear" class="text">Clear all</button></div>
+      <div id="rows"></div>
+      <div class="between"><button id="add"><span>+</span> Add recipient</button><button class="text" id="sample">Load example</button></div>
+      <p id="error" role="alert"></p>
+      <div class="hint" id="hint">Use different registered TLV addresses. No private keys are needed.</div>
+    </section>
+    <aside>
+      <div class="summary">
+        <div class="between"><h2>Distribution</h2><span id="badge">Preview</span></div>
+        <div class="chart">
+          <svg id="ring" width="182" height="182" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="87" stroke="#323232" fill="none" stroke-width="15"/><g id="segments" transform="rotate(-90 100 100)"></g></svg>
+          <div class="inside"><img src="/brand/coin.svg" width="30" height="30" alt=""><strong id="total">—</strong><small>TLV</small></div>
+        </div>
+        <div id="legend" aria-live="polite"></div>
+        <div class="fee"><div class="between"><span>Network fee</span><b>1 contract call</b></div>
+          <div class="between"><span>Fee ceiling</span><b>5,000,000 atlv</b></div>
+          <div class="between"><span>Max. debit</span><b id="max">—</b></div>
+        </div>
+        <button id="review" class="primary" disabled><span id="action">Review split</span> <span>→</span></button>
+      </div>
+      <p class="disclose">The sender pays gas separately. Actual cost depends on execution. A reverted call can still cost gas. Account setup and deployment are separate.</p>
+    </aside>
+  </div>
+  <details id="cost"><summary>Mining costs and break-even price</summary>
+    <p>Test TLV has no cash value. Enter your assumptions for the same round as the shares above.</p>
+    <div class="factors">
+      <label>Worker<select id="worker"></select></label>
+      <label>Power (W)<input inputmode="decimal" id="watts" placeholder="Watts"></label>
+      <label>Hours<input inputmode="decimal" id="hours" placeholder="Hours"></label>
+      <label>GEL per kWh<input inputmode="decimal" id="tariff" placeholder="Electricity rate"></label>
+      <label>Other costs (GEL)<input inputmode="decimal" id="other" placeholder="Fees, wear, rent"></label>
+      <label>GEL per TLV<input inputmode="decimal" id="price" placeholder="Optional scenario"></label>
+    </div>
+    <p id="estimate" role="status"></p>
+  </details>
+  <details id="how"><summary>How does a single fee work?</summary>
+    <p>One SplitPay call distributes the exact sum. All payments succeed together or all roll back. More recipients can use more gas. The fee ceiling is 0.000000000005 TLV on this development network.</p>
+    <p>Export an unsigned plan for the local CLI. It uses a fresh disposable sender, checks registered recipients and either deploys SplitPay or verifies an existing deployment. A plan is not a payment. Wait for the receipt before considering a retry.</p>
+    <p>Work rounds distribute an existing budget by accepted proofs. They change neither total supply nor validator consensus. They do not establish a price or guarantee earnings.</p>
+  </details>
+</main>
+<dialog id="check" aria-labelledby="checkTitle">
+  <div class="between"><div class="kicker">Unsigned / Devnet</div><button class="icon" data-close aria-label="Close">×</button></div>
+  <h2 id="checkTitle">Review split</h2>
+  <p id="reviewInfo"></p>
+  <div id="details"></div>
+  <div class="fee"><div class="between">Total <b id="exact"></b></div><div class="between">One call, up to <b>5,000,000 atlv</b></div></div>
+  <div id="stamp"><label>Plan SHA-256</label><code id="fingerprint"></code></div>
+  <p id="warning"></p>
+  <button id="download" class="primary">Download split.json</button>
+</dialog>
+<dialog id="round" aria-labelledby="roundTitle">
+  <div class="between"><h2 id="roundTitle">Verify work shares</h2><button class="icon" data-close aria-label="Close">×</button></div>
+  <p>Check a local round against its original fingerprint. This verifies the submitted proofs, not funding, eligibility or whether every worker was included.</p>
+  <label for="pin">Original round SHA-256</label><input id="pin" spellcheck="false" autocomplete="off" maxlength="64">
+  <label for="file">Public round file from split-work.mjs</label><input type="file" id="file" accept=".json">
+  <label for="report">Your original worker report (optional)</label><input type="file" id="report" accept=".json">
+  <p>Use a saved search report to check that the round includes every share in your copy.</p>
+  <p id="fileError" role="alert"></p><button id="verify" class="primary">Check proofs</button>
+</dialog>
+<noscript>Enable JavaScript for the local split calculator.</noscript>
+</body></html>

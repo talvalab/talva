@@ -1,0 +1,51 @@
+{
+  "id": "talva-economics-v1-proposed",
+  "name": "Talva",
+  "symbol": "TLV",
+  "base_unit": "atlv",
+  "decimals": 18,
+  "genesis_tlv": "1000000000",
+  "allocations_bps": {
+    "security": 5000,
+    "ecosystem": 2000,
+    "founder": 1000,
+    "company": 1000,
+    "community": 1000
+  },
+  "fee_bps": {"rewards": 7000, "company": 1000, "ecosystem": 1000, "burn": 1000},
+  "company_fee_cap_bps": 1000,
+  "reserve": {
+    "months": 144,
+    "max_earned_step_seconds": 30,
+    "max_distribution_seconds_per_block": 10,
+    "unearned_disposition": "restricted_indefinitely_no_automatic_redistribution"
+  },
+  "vesting": {
+    "months": 48,
+    "cliff_months": 12,
+    "cadence": "whole_utc_month_anniversary_clamp_from_origin",
+    "grants": {
+      "founder": {"recipient_role": "founder", "revocable": false},
+      "company": {"recipient_role": "company", "revocable": false}
+    }
+  },
+  "staking": {
+    "default_commission_bps": 2000,
+    "max_commission_bps": 2500,
+    "max_daily_raise_bps": 100,
+    "raise_notice_seconds": 604800,
+    "unbond_seconds": 1814400,
+    "double_sign_penalty_bps": 500,
+    "downtime_penalty_bps": 10,
+    "max_active": 64,
+    "target_independent_operators": 32,
+    "affiliated_power_exclusive_limit_bps": 2000
+  },
+  "custody": {
+    "community": {"required": 5, "signers": 9, "delay_seconds": 604800},
+    "ecosystem": {"required": 5, "signers": 9, "delay_seconds": 604800},
+    "company": {"required": 3, "signers": 5, "delay_seconds": 0},
+    "company_fee_destination_role": "company_revenue",
+    "destination_update_delay_seconds": 604800
+  }
+}

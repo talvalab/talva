@@ -1,0 +1,183 @@
+/* The shell also serves the documentation site. Keep these overrides local. */
+.scan {
+  --surface:color-mix(in srgb,var(--paper),white 65%);
+  --rule:color-mix(in srgb,var(--hair),var(--paper) 26%);
+  padding-top:clamp(16px,2.4vw,36px);
+  font-variant-numeric:tabular-nums;
+}
+[data-theme=dark] .scan {--surface:color-mix(in srgb,var(--paper),white 4%)}
+.scan .scan-mast {
+  position:relative;
+  isolation:isolate;
+  padding:clamp(18px,2.2vw,34px);
+  background:linear-gradient(110deg,var(--surface) 40%,var(--accent-wash) 130%);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+}
+.scan .scan-weave {
+  position:absolute;
+  pointer-events:none;
+  z-index:-1;
+  top:8px;
+  right:6%;
+  height:72%;
+  max-width:46%;
+  color:color-mix(in srgb,var(--brand) 58%,var(--surface));
+  mask-image:linear-gradient(90deg,transparent,#000 30%,#000 82%,transparent);
+}
+.scan .scan-weave g path {fill:var(--surface)}
+.scan .scan-weave g .cap {fill:var(--accent-wash);stroke:var(--brand)}
+.scan .line {align-items:center;gap:12px}
+.scan .scan-mast h1 {
+  display:flex;
+  align-items:center;
+  gap:.22em;
+  font-size:clamp(31px,4vw,58px);
+  letter-spacing:-.065em;
+  font-weight:580;
+  margin:8px 0 10px;
+}
+.scan .scan-mast img {width:1em;height:1em}
+.scan .scan-mast>p {font-size:14px;max-width:min(60ch,57%)}
+.scan #refresh,.scan .scan-pages .pill {
+  border-radius:10px;
+  background:var(--surface);
+  min-height:38px;
+  padding:8px 14px;
+  font-size:13px;
+  gap:7px;
+}
+.scan #refresh:hover,.scan .scan-pages .pill:hover {border-color:var(--accent)}
+.scan #refresh:disabled {opacity:.6;cursor:progress}
+.scan .scan-controls {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:6px;
+  margin-top:22px;
+  background:var(--surface);
+  border:1px solid var(--hair);
+  border-radius:15px;
+  box-shadow:0 4px 14px #00000007;
+}
+.scan .scan-controls:focus-within {border-color:var(--accent)}
+.scan .scan-controls select {
+  border:0;
+  border-radius:9px;
+  background:var(--paper);
+  padding:11px;
+  font-size:14px;
+  cursor:pointer;
+}
+.scan .scan-controls label {min-width:0;flex:1;display:flex;align-items:center;gap:12px;color:var(--muted)}
+.scan .scan-controls input {width:100%;min-width:0;color:var(--ink);padding:8px 0;font-size:16px}
+.scan .scan-controls input::placeholder {color:var(--muted);font-size:15px}
+.scan .scan-controls button {border-radius:10px;min-height:44px;padding:9px 20px}
+.scan #validation:not(:empty) {margin-top:10px;font-size:14px;color:var(--loss)}
+.scan #health {margin:16px 0 22px;min-height:88px}
+.scan .scan-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.scan .scan-stats>div,.scan .scan-table,.scan .data {
+  border:1px solid var(--rule);
+  background:var(--surface);
+  border-radius:15px;
+}
+.scan .scan-stats>div {padding:16px clamp(14px,1.5vw,24px)}
+.scan .scan-stats dt {display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.scan .scan-stats dd {font-size:clamp(17px,1.64vw,24px);font-weight:540;line-height:1.3;letter-spacing:-.034em;margin-top:8px;overflow-wrap:anywhere}
+.scan .scan-stats>div:first-child dd::before {
+  display:inline-block;
+  content:"";
+  width:.4em;
+  height:.4em;
+  border-radius:50%;
+  background:currentColor;
+  margin:0 .58em .11em .1em;
+  box-shadow:0 0 0 4px color-mix(in srgb,currentColor 14%,transparent);
+}
+.scan .scan-stats[data-state=online]>div:first-child dd {color:var(--accent)}
+.scan .scan-stats[data-state=offline]>div:first-child dd {color:var(--muted)}
+.scan .scan-stats[data-state=conflict]>div:first-child dd {color:var(--loss)}
+.scan .tabs {
+  display:flex;
+  gap:clamp(18px,3vw,44px);
+  margin:0 0 22px;
+  border-bottom:1px solid var(--hair);
+  color:var(--muted);
+  font-size:14px;
+  font-weight:540;
+}
+.scan .tabs a {padding:12px 3px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.scan .tabs a:hover {color:var(--ink);text-decoration:none}
+.scan .tabs a[aria-current] {color:var(--accent);border-color:var(--brand)}
+.scan #result {gap:14px}
+.scan #result h3 {font-size:clamp(21px,1.7vw,26px)}
+.scan .scan-pages {display:flex;gap:8px}
+.scan .scan-table {overflow:hidden}
+.scan .scan-table :is(th,td) {padding:12px clamp(12px,1.45vw,24px);vertical-align:middle;border-color:var(--rule)}
+.scan .scan-table th {font-size:13px;background:color-mix(in srgb,var(--wash) 36%,var(--surface));font-weight:540}
+.scan .scan-table td {font:14px/1.55 var(--mono)}
+.scan .scan-table td>span {display:none}
+.scan .scan-table tr:last-child td {border:0}
+.scan .scan-table tbody tr:hover {background:color-mix(in srgb,var(--accent-wash) 48%,transparent)}
+.scan .scan-table a {display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--accent);text-decoration:none}
+.scan .scan-table a:hover {text-decoration:underline}
+.scan .scan-table th:last-child,.scan .scan-table td:last-child {text-align:right}
+.scan .scan-note,.scan .scan-unknown {font:13px/1.55 var(--text);max-width:none;color:var(--muted)}
+.scan .data {padding-inline:20px}
+.scan .data div:last-child {border-bottom:0}
+.scan .notice {margin:10px 0;padding:16px 20px;border:1px dashed var(--hair);background:var(--surface);max-width:none}
+.scan #policy {border-top:1px solid var(--hair);margin-top:14px;padding-top:28px}
+@media(max-width:990px) {
+  .scan .scan-stats {gap:8px}
+  .scan .scan-stats>div {padding:14px}
+  .scan .scan-table td {font-size:13px}
+  .scan .scan-table :is(th,td) {padding:10px}
+  .scan .scan-mast>p {max-width:55%}
+}
+@media(max-width:840px){
+  .scan .scan-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scan .scan-table {border:0;background:none;overflow:visible}
+  .scan .scan-table :is(table,tbody) {display:block}
+  .scan .scan-table thead {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .scan .scan-table tbody tr {
+    display:grid;
+    gap:8px;
+    background:var(--surface);
+    padding:14px 16px;
+    border:1px solid var(--rule);
+    border-radius:14px;
+  }
+  .scan .scan-table tr+tr {margin-top:10px}
+  .scan .scan-table td {display:grid;grid-template-columns:1fr 1.6fr;align-items:baseline;gap:12px;padding:0;border:0}
+  .scan .scan-table td>span {display:block;font:12px/1.4 var(--text);color:var(--muted);text-align:left}
+  .scan .scan-table td>div {text-align:right;min-width:0}
+  .scan .scan-table td:first-child {border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .scan .scan-table a {font-size:16px;padding:4px 0}
+}
+@media(max-width:640px) {
+  .scan .scan-weave {display:none}
+  .scan .scan-mast h1 {margin:14px 0 8px}
+  .scan .scan-mast>p {max-width:none;font-size:13px}
+  .scan .scan-controls {display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:14px}
+  .scan .scan-controls label {grid-area:1/1/2/3;padding:0 6px}
+  .scan .scan-controls label svg {display:none}
+  .scan .scan-controls input::placeholder {font-size:13px}
+  .scan .scan-controls select {min-width:0;padding:11px 6px;min-height:44px}
+  .scan .scan-controls button {padding:9px 12px;gap:6px}
+  .scan .scan-stats>div {padding:12px}
+  .scan .scan-stats dt {font-size:12px;gap:6px}
+  .scan .scan-stats dd {font-size:clamp(14px,4vw,18px)}
+  .scan #health {margin:12px 0}
+  .scan .tabs {justify-content:space-between;gap:0;font-size:13px;margin-bottom:16px}
+  .scan .tabs a {padding-inline:0}
+  .scan .scan-pages .pill {padding:8px 11px}
+}
+@media(max-width:390px) {
+  .scan .scan-mast {padding:14px}
+  .scan .scan-stats>div {padding:10px 8px}
+  .scan .scan-stats dt svg {display:none}
+  .scan .scan-stats dd {font-size:13px}
+  .scan .tabs {display:grid;grid-template-columns:1fr 1fr;text-align:center}
+  .scan .scan-table td {gap:6px;font-size:12px}
+  .scan .scan-table tbody tr {padding:12px}
+}

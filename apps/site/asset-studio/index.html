@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Asset Studio | TALVA Devnet</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/asset-studio/studio.css">
+<script type="module" src="/asset-studio/studio.mjs"></script>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/brand/talva.svg" alt=""> TALVA</a><a href="/#docs/asset">Developer guide</a></header>
+<main>
+<section class="intro">
+<p class="tag">BUILDER TOOLS / DEVNET</p>
+<h1>Asset Studio<span>.</span></h1>
+<p>Pick an asset template and its transfer rules. Export a request for offline review. Nothing is signed or deployed here.</p>
+</section>
+<form id="studio" autocomplete="off">
+<section class="panel">
+<h2><span>01</span> Asset template</h2>
+<div class="fields">
+<label>Asset <select id="asset"><option value="standard">Standard token · fixed supply</option><option value="stable">Stablecoin sandbox · TTUSD</option><option value="collectible">Public collectible · ERC-721</option></select></label>
+<label>Transfer visibility <select id="visibility"><option value="public">Public ledger</option><option value="shielded">Shielded only · not yet available</option></select></label>
+</div>
+<p id="profile"></p>
+<p id="privacy" role="status"></p>
+</section>
+<section class="panel">
+<h2><span>02</span> Development deployment</h2>
+<p>Use public identifiers from a disposable wallet. Never enter a private key, seed phrase or passphrase.</p>
+<div class="fields">
+<label>Devnet genesis fingerprint<input id="genesis" required maxlength="64" pattern="[0-9a-f]{64}" spellcheck="false" placeholder="64 lowercase hexadecimal characters"></label>
+<label>Full deployer account ID<input id="deployer" required maxlength="64" pattern="[0-9a-f]{64}" spellcheck="false" placeholder="64 lowercase hexadecimal characters"></label>
+<label>Deployer nonce<input id="nonce" required maxlength="20" inputmode="numeric" value="0" pattern="0|[1-9][0-9]{0,19}"></label>
+</div>
+<fieldset id="standard">
+<legend>Fixed supply terms</legend>
+<div class="fields">
+<label>Name<input id="token-name" maxlength="64" required placeholder="Example Token"></label>
+<label>Symbol<input id="symbol" maxlength="10" pattern="[A-Z][A-Z0-9]{1,9}" required placeholder="EXT"></label>
+<label>Decimals<input id="decimals" inputmode="numeric" required maxlength="2" value="6" pattern="[0-9]{1,2}"></label>
+<label>Supply in base units<input id="supply" required maxlength="39" inputmode="numeric" pattern="[1-9][0-9]{0,38}" placeholder="1000000"></label>
+<label>Full initial recipient account ID<input id="recipient" required maxlength="64" pattern="[0-9a-f]{64}" spellcheck="false"></label>
+</div>
+</fieldset>
+<fieldset id="stable" hidden disabled>
+<legend>Test issuance authorities (2 of 3)</legend>
+<div class="fields">
+<label>Governor 1 full account ID<input id="governor-1" maxlength="64" pattern="[0-9a-f]{64}" required spellcheck="false"></label>
+<label>Governor 2 full account ID<input id="governor-2" maxlength="64" pattern="[0-9a-f]{64}" required spellcheck="false"></label>
+<label>Governor 3 full account ID<input id="governor-3" maxlength="64" pattern="[0-9a-f]{64}" required spellcheck="false"></label>
+</div>
+</fieldset>
+<fieldset id="collectible" hidden disabled>
+<legend>Public collection terms</legend>
+<div class="fields">
+<label>Collection name<input id="collection-name" maxlength="64" required placeholder="Example Collection"></label>
+<label>Collection symbol<input id="collection-symbol" maxlength="10" pattern="[A-Z][A-Z0-9]{1,9}" required placeholder="EXC"></label>
+<label>Collection cap<input id="collection-cap" maxlength="5" inputmode="numeric" pattern="[1-9][0-9]{0,4}" required placeholder="100"></label>
+<label>Metadata directory CID<input id="collection-cid" maxlength="59" pattern="bafybei[a-h][a-z2-7]{50}[aeimquy4]" spellcheck="false" required></label>
+</div>
+<p>A CID pins an identifier, not content availability, safety or rights. Review and host the contents separately.</p>
+</fieldset>
+<div class="actions"><button id="prepare">Prepare review request</button></div>
+<p id="error" role="alert"></p>
+<section id="result" hidden>
+<h3>Unsigned request</h3><p>Run the review command with an independently obtained genesis fingerprint, not a pin taken from this request.</p>
+<pre id="command"></pre><pre id="request"></pre>
+<button type="button" id="download">Download request JSON</button>
+</section>
+</section>
+</form>
+<section class="panel bridge">
+<h2><span>03</span> Cross-chain routes</h2>
+<p>Prepare a separate, disabled route after both token endpoints are known. Review exact network and contract identities, finality, limits and governance before any bridge implementation is considered.</p>
+<p>There is no live transfer, wrapped issuance, or cross-chain settlement in this preview.</p>
+<a href="https://github.com/talvalab/talva/blob/main/contracts/bridge-planner/README.md">Open the offline bridge planner guide</a>
+</section>
+</main>
+<footer>TALVA Devnet · No real funds</footer>
+</body>
+</html>

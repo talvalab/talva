@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+:root{--bg:var(--paper);--line:var(--hair)}
+body{margin:0;background:var(--bg,#101010);color:var(--ink,#ffffff);font:1rem/1.55 system-ui,sans-serif}
+header,main,footer{max-width:1100px;margin:auto;padding:0 clamp(16px,5vw,58px)}
+header{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);font-size:.86rem}
+.brand{display:inline-flex;gap:10px;align-items:center;letter-spacing:.16em;font-weight:750;text-decoration:none}
+.brand img{width:28px;height:28px}
+a{color:inherit;text-underline-offset:4px}
+.intro{padding:clamp(24px,5vw,55px) 0 22px}
+.tag,h2 span{color:var(--accent);font:700 .8rem system-ui,sans-serif;letter-spacing:.12em}
+h1{font-size:clamp(2.9rem,8vw,5.7rem);line-height:.99;letter-spacing:-.07em;margin:.22em 0}
+h1 span{color:var(--accent-display)}
+p{max-width:72ch}
+.panel{border:1px solid var(--line);background:var(--surface,var(--panel));border-radius:18px;padding:clamp(16px,4vw,30px);margin:0 0 14px;min-width:0}
+h2{margin:0 0 12px;font-size:1.3rem;display:flex;align-items:baseline;gap:.75rem}
+label{display:grid;gap:5px;font-size:.9rem;font-weight:600;min-width:0}
+input,select,button{font:inherit}
+input,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px;width:100%;min-width:0}
+input::placeholder{color:var(--muted);opacity:1}
+button{padding:10px 16px;border-radius:999px;background:var(--brand);color:var(--on-brand);border:1px solid transparent;font-weight:700;cursor:pointer}
+button:disabled{opacity:.62;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+pre{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{font-size:.88rem;padding-top:12px;padding-bottom:25px}
+
+
+.tag{margin-bottom:18px}
+#details{display:grid;grid-template-columns:minmax(80px,155px) minmax(0,1fr);column-gap:16px;row-gap:8px;max-width:850px}
+#details[hidden],#ch[hidden],#launch[hidden]{display:none}
+#details dt{font-weight:650}
+#details dd{margin:0;overflow-wrap:anywhere;font-family:var(--mono);font-size:.91rem}
+#ch{margin-top:18px}
+#verify{display:grid;gap:8px}
+#verify button{justify-self:start}
+#result{font-weight:650}

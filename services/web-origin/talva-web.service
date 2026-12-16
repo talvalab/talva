@@ -1,0 +1,22 @@
+[Unit]
+Description=Talva static information sites
+Requires=talva-web.socket
+After=talva-web.socket
+[Service]
+Type=simple
+User=talvaweb
+Group=talvaweb
+WorkingDirectory=/srv/talva/current
+ExecStart=/srv/talva/current/web-origin
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=full
+PrivateTmp=true
+PrivateDevices=true
+CapabilityBoundingSet=
+LimitCORE=0
+LimitNOFILE=1024
+TimeoutStopSec=10

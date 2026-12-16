@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Talva Wallet · Devnet companion",
+  "short_name": "Talva Wallet",
+  "description": "Prepare and inspect test TLV requests offline and check a local development balance.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#101010",
+  "background_color": "#101010",
+  "icons": [
+    {"src": "/wallet-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/wallet-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

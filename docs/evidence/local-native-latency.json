@@ -1,0 +1,59 @@
+{
+  "network": "neuron-devnet-1",
+  "genesis": "da6b08651fc1f07bc94a6ae5d8d80605e6f41e5efd83e6c2d1d5f1e93794bd16",
+  "samples": 8,
+  "timestamp": "2026-12-12T12:48:26.814Z",
+  "workload": "sequential native transfers; includes transaction preparation, actual ML-DSA signing, execution and receipt on two local RPCs",
+  "verification": "Two cohosted RPC observations, not an independent light-client signature proof",
+  "geography": "single host; not WAN",
+  "classifier": "local developer measurement, not throughput or an SLA",
+  "node": "v24.24.0",
+  "os": "linux",
+  "logical_cpus": 9,
+  "memory_bytes": 10451398656,
+  "p50_ms": 1266,
+  "p95_ms": 1271,
+  "p99_ms": 1271,
+  "records": [
+    {
+      "txId": "f1cabd4be49f4a6ce4376dcc6fcfc5d7295a56119ba3963efbdffd5450761564",
+      "height": 8,
+      "ms": 1022
+    },
+    {
+      "txId": "5d51ba08f792dd417dc3ee1842a823f50763a03ab197f42ba3d7891c272cc3f2",
+      "height": 9,
+      "ms": 1268
+    },
+    {
+      "txId": "139d0130374cf6d8836cc1d27d9c38e6bce26e7570cfb31895e15e17946c07d5",
+      "height": 10,
+      "ms": 1268
+    },
+    {
+      "txId": "2cf20e84d340f34b959ca67278816b122c8baf8b75b76b4ce1599ffa5efdaea1",
+      "height": 11,
+      "ms": 1019
+    },
+    {
+      "txId": "b93a1c0c4bcc14646760e5e9d2d621225d13975b13e65f3a11e6db72f2ab91b0",
+      "height": 12,
+      "ms": 1269
+    },
+    {
+      "txId": "a2665bd6a38697c118d0ab73c68d069dd8876be7b84f9cc85a8a1b2750490ac1",
+      "height": 13,
+      "ms": 1266
+    },
+    {
+      "txId": "c8d7ac2e3fd31ee8b52a64d615ac59a2a6e8735da6297f693a6bf9bbfcdd94e1",
+      "height": 14,
+      "ms": 1271
+    },
+    {
+      "txId": "b02fdb8f5448ae90f8d475917e46288b174226e41b3dfcba9435233abe02ab88",
+      "height": 15,
+      "ms": 1016
+    }
+  ]
+}

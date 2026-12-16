@@ -1,0 +1,25 @@
+name: Development bug
+description: Report a reproducible problem using the disposable TALVA environment.
+title: "[Dev bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "No passwords, seeds, private keys, wallet backups, customer records, or sensitive incident details. Report security issues privately using SECURITY.md."
+  - type: input
+    id: revision
+    attributes:
+      label: Commit and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened and how to reproduce
+      description: Include exact commands and expected behavior with sanitized local logs.
+    validations:
+      required: true
+  - type: textarea
+    id: component
+    attributes:
+      label: Component and evidence
+      description: Wallet, Chrome, site, scan, node, contracts, pay or owner console.

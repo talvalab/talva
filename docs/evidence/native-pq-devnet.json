@@ -1,0 +1,12 @@
+{
+  "network": "neuron-devnet-1",
+  "genesis": "da6b08651fc1f07bc94a6ae5d8d80605e6f41e5efd83e6c2d1d5f1e93794bd16",
+  "txId": "fb3b4e3b7096f09723048ea7251e3737664e25c96f08a82dd40515296649b55a",
+  "height": 5,
+  "canonicalObservations": 4,
+  "transferred_anrx": "250000000000000000",
+  "replay_http": 400,
+  "classical_signature_http": 400,
+  "balance_anrx": "100249999999999935720",
+  "scope": "four cohosted local node APIs; not independent geographic finality"
+}

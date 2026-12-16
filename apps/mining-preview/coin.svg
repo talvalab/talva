@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="244" height="244" viewBox="-113 -117 244 244" role="img" aria-labelledby="title">
+  <title id="title">Talva token</title>
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dedede"/>
+      <stop offset="3%" stop-color="#696969"/>
+      <stop offset="7%" stop-color="#222"/>
+      <stop offset="13%" stop-color="#111"/>
+      <stop offset="23%" stop-color="#454545"/>
+      <stop offset="30%" stop-color="#a9a8a6"/>
+      <stop offset="34%" stop-color="#76736f"/>
+      <stop offset="38%" stop-color="#383736"/>
+      <stop offset="52%" stop-color="#191919"/>
+      <stop offset="61%" stop-color="#0e0e0e"/>
+      <stop offset="74%" stop-color="#383737"/>
+      <stop offset="84%" stop-color="#8a603e"/>
+      <stop offset="89%" stop-color="#392f28"/>
+      <stop offset="97%" stop-color="#0b0b0b"/>
+      <stop offset="100%" stop-color="#847f78"/>
+    </linearGradient>
+    <linearGradient id="knurl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a7a19a"/>
+      <stop offset="9%" stop-color="#363636"/>
+      <stop offset="20%" stop-color="#626262"/>
+      <stop offset="32%" stop-color="#ededeb"/>
+      <stop offset="33%" stop-color="#cac9c5"/>
+      <stop offset="40%" stop-color="#797979"/>
+      <stop offset="54%" stop-color="#353535"/>
+      <stop offset="64%" stop-color="#5b5551"/>
+      <stop offset="79%" stop-color="#87817b"/>
+      <stop offset="85%" stop-color="#ffc386"/>
+      <stop offset="93%" stop-color="#595652"/>
+      <stop offset="100%" stop-color="#848484"/>
+    </linearGradient>
+    <linearGradient id="edgeCopper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#482408"/>
+      <stop offset="15%" stop-color="#933807"/>
+      <stop offset="24%" stop-color="#f78c30"/>
+      <stop offset="32%" stop-color="#ffd6b0"/>
+      <stop offset="40%" stop-color="#ff8b27"/>
+      <stop offset="63%" stop-color="#b43b00"/>
+      <stop offset="81%" stop-color="#ff8d31"/>
+      <stop offset="89%" stop-color="#ff6600"/>
+      <stop offset="100%" stop-color="#502103"/>
+    </linearGradient>
+    <linearGradient id="brightRim" x1=".02" y1=".47" x2=".93" y2=".65">
+      <stop offset="0%" stop-color="#b0afaa"/>
+      <stop offset="2%" stop-color="#ffffff"/>
+      <stop offset="13%" stop-color="#797874"/>
+      <stop offset="20%" stop-color="#212121"/>
+      <stop offset="34%" stop-color="#737373"/>
+      <stop offset="40%" stop-color="#c0bcb7"/>
+      <stop offset="47%" stop-color="#353535"/>
+      <stop offset="59%" stop-color="#282828"/>
+      <stop offset="69%" stop-color="#f9d2b0"/>
+      <stop offset="76%" stop-color="#6f5848"/>
+      <stop offset="85%" stop-color="#282726"/>
+      <stop offset="93%" stop-color="#51463e"/>
+      <stop offset="100%" stop-color="#e8d7c9"/>
+    </linearGradient>
+    <linearGradient id="bevel" x1=".12" y1=".19" x2=".93" y2=".76">
+      <stop offset="0%" stop-color="#737373"/>
+      <stop offset="5%" stop-color="#c7c7c7"/>
+      <stop offset="11%" stop-color="#878685"/>
+      <stop offset="18%" stop-color="#3d3d3d"/>
+      <stop offset="24%" stop-color="#131313"/>
+      <stop offset="33%" stop-color="#2b2b2b"/>
+      <stop offset="40%" stop-color="#767676"/>
+      <stop offset="43%" stop-color="#555555"/>
+      <stop offset="49%" stop-color="#171717"/>
+      <stop offset="63%" stop-color="#343230"/>
+      <stop offset="74%" stop-color="#87715f"/>
+      <stop offset="80%" stop-color="#332c28"/>
+      <stop offset="90%" stop-color="#131313"/>
+      <stop offset="100%" stop-color="#4d4641"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" y1=".25" x2=".94" y2=".65">
+      <stop offset="0%" stop-color="#060606"/>
+      <stop offset="16%" stop-color="#484848"/>
+      <stop offset="30%" stop-color="#777777"/>
+      <stop offset="36%" stop-color="#3c3c3c"/>
+      <stop offset="50%" stop-color="#111111"/>
+      <stop offset="61%" stop-color="#383838"/>
+      <stop offset="76%" stop-color="#171717"/>
+      <stop offset="89%" stop-color="#5d5650"/>
+      <stop offset="96%" stop-color="#c9b5a5"/>
+      <stop offset="100%" stop-color="#91877c"/>
+    </linearGradient>
+    <linearGradient id="interior" x1=".12" y1=".19" x2=".93" y2=".76">
+      <stop offset="0%" stop-color="#393939"/>
+      <stop offset="14%" stop-color="#131313"/>
+      <stop offset="35%" stop-color="#393836"/>
+      <stop offset="48%" stop-color="#1a1a1a"/>
+      <stop offset="70%" stop-color="#0b0b0b"/>
+      <stop offset="91%" stop-color="#292625"/>
+      <stop offset="100%" stop-color="#120f0d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1=".15" y1=".06" x2=".9" y2=".95">
+      <stop offset="0%" stop-color="#ff7416"/>
+      <stop offset="12%" stop-color="#fff3de"/>
+      <stop offset="25%" stop-color="#ffc28f"/>
+      <stop offset="40%" stop-color="#ff6f00"/>
+      <stop offset="60%" stop-color="#b04700"/>
+      <stop offset="75%" stop-color="#ff7d1a"/>
+      <stop offset="89%" stop-color="#ffb477"/>
+      <stop offset="100%" stop-color="#ff5c00"/>
+    </linearGradient>
+    <linearGradient id="dial" x1=".12" y1=".19" x2=".93" y2=".76">
+      <stop offset="0%" stop-color="#dbdbda"/>
+      <stop offset="12%" stop-color="#6e6e6e"/>
+      <stop offset="27%" stop-color="#c9c9c9"/>
+      <stop offset="45%" stop-color="#5c5b5b"/>
+      <stop offset="59%" stop-color="#585858"/>
+      <stop offset="80%" stop-color="#a29b94"/>
+      <stop offset="100%" stop-color="#8a725e"/>
+    </linearGradient>
+    <radialGradient id="stone" cx=".11" cy=".25" r="1.03">
+      <stop offset="0%" stop-color="#515151"/>
+      <stop offset="21%" stop-color="#303030"/>
+      <stop offset="47%" stop-color="#1e1e1e"/>
+      <stop offset="67%" stop-color="#121212"/>
+      <stop offset="85%" stop-color="#1e1d1c"/>
+      <stop offset="100%" stop-color="#292522"/>
+    </radialGradient>
+    <radialGradient id="polish" cx=".06" cy=".35" r=".55">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".23"/>
+      <stop offset="20%" stop-color="#e4e4de" stop-opacity=".1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="reflection" cx=".94" cy=".91" r=".46">
+      <stop offset="0%" stop-color="#f98325" stop-opacity=".45"/>
+      <stop offset="33%" stop-color="#ff7600" stop-opacity=".15"/>
+      <stop offset="100%" stop-color="#ff7900" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1=".12" y1="0" x2=".65" y2="1">
+      <stop offset="0%" stop-color="#ff6700"/>
+      <stop offset="12%" stop-color="#ffa458"/>
+      <stop offset="20%" stop-color="#ff9640"/>
+      <stop offset="35%" stop-color="#ff7810"/>
+      <stop offset="58%" stop-color="#ff6c00"/>
+      <stop offset="72%" stop-color="#ff7300"/>
+      <stop offset="84%" stop-color="#f86100"/>
+      <stop offset="100%" stop-color="#ff9d38"/>
+    </linearGradient>
+    <linearGradient id="topBevel" x1=".09" y1=".07" x2=".7" y2=".78">
+      <stop offset="0%" stop-color="#ffe5cc"/>
+      <stop offset="15%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#ffca94"/>
+      <stop offset="40%" stop-color="#ffa763"/>
+      <stop offset="52%" stop-color="#ffd6b4"/>
+      <stop offset="65%" stop-color="#ffffff"/>
+      <stop offset="82%" stop-color="#ff7900"/>
+      <stop offset="100%" stop-color="#e65000"/>
+    </linearGradient>
+    <linearGradient id="bottom" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a03c00"/>
+      <stop offset="9%" stop-color="#ef6800"/>
+      <stop offset="24%" stop-color="#ac3000"/>
+      <stop offset="48%" stop-color="#772300"/>
+      <stop offset="75%" stop-color="#bf4c00"/>
+      <stop offset="93%" stop-color="#fe8d32"/>
+      <stop offset="100%" stop-color="#b53900"/>
+    </linearGradient>
+    <linearGradient id="end" x1=".28" y1="0" x2=".4" y2="1">
+      <stop offset="0%" stop-color="#ff932c"/>
+      <stop offset="38%" stop-color="#d34c00"/>
+      <stop offset="68%" stop-color="#ff7800"/>
+      <stop offset="100%" stop-color="#963100"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.45"/></filter>
+    <clipPath id="edgeClip">
+      <path d="M0-120h26a120 120 0 0 1 0 240H0Z"/>
+    </clipPath>
+    <radialGradient id="glint">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".15" stop-color="#fff" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fire">
+      <stop offset="0" stop-color="#ffce86" stop-opacity=".65"/>
+      <stop offset=".2" stop-color="#ff861a" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ff7300" stop-opacity="0"/>
+    </radialGradient>
+    <path id="ridges" d="M7.53 -119.76h15M11.29 -119.47h15M15.04 -119.05h15M18.77 -118.52h15M22.49 -117.87h15M26.18 -117.11h15M29.84 -116.23h15M33.48 -115.24h15M37.08 -114.13h15M40.65 -112.91h15M44.17 -111.57h15M47.66 -110.13h15M51.09 -108.58h15M54.48 -106.92h15M57.81 -105.16h15M61.08 -103.29h15M64.3 -101.32h15M67.45 -99.25h15M70.53 -97.08h15M73.55 -94.82h15M76.49 -92.46h15M79.36 -90.01h15M82.15 -87.48h15M84.85 -84.85h15M87.48 -82.15h15M90.01 -79.36h15M92.46 -76.49h15M94.82 -73.55h15M97.08 -70.53h15M99.25 -67.45h15M101.32 -64.3h15M103.29 -61.08h15M105.16 -57.81h15M106.92 -54.48h15M108.58 -51.09h15M110.13 -47.66h15M111.57 -44.17h15M112.91 -40.65h15M114.13 -37.08h15M115.24 -33.48h15M116.23 -29.84h15M117.11 -26.18h15M117.87 -22.49h15M118.52 -18.77h15M119.05 -15.04h15M119.47 -11.29h15M119.76 -7.53h15M119.94 -3.77h15M120 0h15M119.94 3.77h15M119.76 7.53h15M119.47 11.29h15M119.05 15.04h15M118.52 18.77h15M117.87 22.49h15M117.11 26.18h15M116.23 29.84h15M115.24 33.48h15M114.13 37.08h15M112.91 40.65h15M111.57 44.17h15M110.13 47.66h15M108.58 51.09h15M106.92 54.48h15M105.16 57.81h15M103.29 61.08h15M101.32 64.3h15M99.25 67.45h15M97.08 70.53h15M94.82 73.55h15M92.46 76.49h15M90.01 79.36h15M87.48 82.15h15M84.85 84.85h15M82.15 87.48h15M79.36 90.01h15M76.49 92.46h15M73.55 94.82h15M70.53 97.08h15M67.45 99.25h15M64.3 101.32h15M61.08 103.29h15M57.81 105.16h15M54.48 106.92h15M51.09 108.58h15M47.66 110.13h15M44.17 111.57h15M40.65 112.91h15M37.08 114.13h15M33.48 115.24h15M29.84 116.23h15M26.18 117.11h15M22.49 117.87h15M18.77 118.52h15M15.04 119.05h15M11.29 119.47h15M7.53 119.76h15"/>
+    <path id="talva" d="M14 10H56L47 20H5Z M12 25H45L36 35H3Z M11 40H35L26 50H2Z"/>
+  </defs>
+  <g transform="rotate(32) scale(.806 1)">
+    <!-- The raised edge and the engraved ridges share the face projection. -->
+    <path d="M0-120h26a120 120 0 0 1 0 240H0Z" fill="url(#edge)"/>
+    <g fill="none" clip-path="url(#edgeClip)">
+      <use xlink:href="#ridges" transform="translate(4 0) rotate(.47)" stroke="url(#knurl)" stroke-width="1.2"/>
+      <use xlink:href="#ridges" x="4" stroke="#040404" stroke-width="1.3"/>
+      <path d="M25-119a119 119 0 0 1 0 238" stroke="url(#knurl)" stroke-width="1.5"/>
+      <path d="M22-119.1a119.1 119.1 0 0 1 0 238.2" stroke="#070707" stroke-width="3"/>
+      <path d="M21.5-119.5a119.5 119.5 0 0 1 0 239" stroke="url(#edgeCopper)" stroke-width="1.35"/>
+      <path d="M3-119a119 119 0 0 1 0 238" stroke="#060606" stroke-width="2.2"/>
+    </g>
+    <!-- Polished exterior and recessed copper fillet. -->
+    <circle r="120" fill="url(#brightRim)"/>
+    <circle r="118.7" fill="url(#bevel)"/>
+    <circle r="115.1" fill="url(#brightRim)"/>
+    <circle r="114.4" fill="#0c0c0c"/>
+    <circle r="113.25" fill="url(#lip)"/>
+    <circle r="111.2" fill="#161412"/>
+    <circle r="110.35" fill="url(#orange)"/>
+    <circle r="108.5" fill="url(#interior)" stroke="#0a0806" stroke-width=".9"/>
+    <g fill="none" transform="rotate(-37)">
+      <circle r="103" stroke="url(#dial)" stroke-width="4.4" stroke-dasharray=".8 4.2" pathLength="640"/>
+      <circle r="103" stroke="url(#dial)" stroke-width="6.1" stroke-dasharray="1 19" pathLength="640"/>
+      <circle r="103" stroke="#ff8a2c" stroke-width="7.1" stroke-dasharray="2 78" pathLength="640"/>
+    </g>
+    <circle r="98.7" fill="url(#lip)"/>
+    <circle r="97.3" fill="#090909"/>
+    <circle r="96.1" fill="url(#bevel)"/>
+    <circle r="94.2" fill="url(#stone)" stroke="url(#brightRim)" stroke-width=".6"/>
+    <path d="M-22 0a22 22 0 1 1 44 0a22 22 0 1 1 -44 0M-23.35 0a23.35 23.35 0 1 1 46.7 0a23.35 23.35 0 1 1 -46.7 0M-24.7 0a24.7 24.7 0 1 1 49.4 0a24.7 24.7 0 1 1 -49.4 0M-26.05 0a26.05 26.05 0 1 1 52.1 0a26.05 26.05 0 1 1 -52.1 0M-27.4 0a27.4 27.4 0 1 1 54.8 0a27.4 27.4 0 1 1 -54.8 0M-28.75 0a28.75 28.75 0 1 1 57.5 0a28.75 28.75 0 1 1 -57.5 0M-30.1 0a30.1 30.1 0 1 1 60.2 0a30.1 30.1 0 1 1 -60.2 0M-31.45 0a31.45 31.45 0 1 1 62.9 0a31.45 31.45 0 1 1 -62.9 0M-32.8 0a32.8 32.8 0 1 1 65.6 0a32.8 32.8 0 1 1 -65.6 0M-34.15 0a34.15 34.15 0 1 1 68.3 0a34.15 34.15 0 1 1 -68.3 0M-35.5 0a35.5 35.5 0 1 1 71 0a35.5 35.5 0 1 1 -71 0M-36.85 0a36.85 36.85 0 1 1 73.7 0a36.85 36.85 0 1 1 -73.7 0M-38.2 0a38.2 38.2 0 1 1 76.4 0a38.2 38.2 0 1 1 -76.4 0M-39.55 0a39.55 39.55 0 1 1 79.1 0a39.55 39.55 0 1 1 -79.1 0M-40.9 0a40.9 40.9 0 1 1 81.8 0a40.9 40.9 0 1 1 -81.8 0M-42.25 0a42.25 42.25 0 1 1 84.5 0a42.25 42.25 0 1 1 -84.5 0M-43.6 0a43.6 43.6 0 1 1 87.2 0a43.6 43.6 0 1 1 -87.2 0M-44.95 0a44.95 44.95 0 1 1 89.9 0a44.95 44.95 0 1 1 -89.9 0M-46.3 0a46.3 46.3 0 1 1 92.6 0a46.3 46.3 0 1 1 -92.6 0M-47.65 0a47.65 47.65 0 1 1 95.3 0a47.65 47.65 0 1 1 -95.3 0M-49 0a49 49 0 1 1 98 0a49 49 0 1 1 -98 0M-50.35 0a50.35 50.35 0 1 1 100.7 0a50.35 50.35 0 1 1 -100.7 0M-51.7 0a51.7 51.7 0 1 1 103.4 0a51.7 51.7 0 1 1 -103.4 0M-53.05 0a53.05 53.05 0 1 1 106.1 0a53.05 53.05 0 1 1 -106.1 0M-54.4 0a54.4 54.4 0 1 1 108.8 0a54.4 54.4 0 1 1 -108.8 0M-55.75 0a55.75 55.75 0 1 1 111.5 0a55.75 55.75 0 1 1 -111.5 0M-57.1 0a57.1 57.1 0 1 1 114.2 0a57.1 57.1 0 1 1 -114.2 0M-58.45 0a58.45 58.45 0 1 1 116.9 0a58.45 58.45 0 1 1 -116.9 0M-59.8 0a59.8 59.8 0 1 1 119.6 0a59.8 59.8 0 1 1 -119.6 0M-61.15 0a61.15 61.15 0 1 1 122.3 0a61.15 61.15 0 1 1 -122.3 0M-62.5 0a62.5 62.5 0 1 1 125 0a62.5 62.5 0 1 1 -125 0M-63.85 0a63.85 63.85 0 1 1 127.7 0a63.85 63.85 0 1 1 -127.7 0M-65.2 0a65.2 65.2 0 1 1 130.4 0a65.2 65.2 0 1 1 -130.4 0M-66.55 0a66.55 66.55 0 1 1 133.1 0a66.55 66.55 0 1 1 -133.1 0M-67.9 0a67.9 67.9 0 1 1 135.8 0a67.9 67.9 0 1 1 -135.8 0M-69.25 0a69.25 69.25 0 1 1 138.5 0a69.25 69.25 0 1 1 -138.5 0M-70.6 0a70.6 70.6 0 1 1 141.2 0a70.6 70.6 0 1 1 -141.2 0M-71.95 0a71.95 71.95 0 1 1 143.9 0a71.95 71.95 0 1 1 -143.9 0M-73.3 0a73.3 73.3 0 1 1 146.6 0a73.3 73.3 0 1 1 -146.6 0M-74.65 0a74.65 74.65 0 1 1 149.3 0a74.65 74.65 0 1 1 -149.3 0M-76 0a76 76 0 1 1 152 0a76 76 0 1 1 -152 0M-77.35 0a77.35 77.35 0 1 1 154.7 0a77.35 77.35 0 1 1 -154.7 0M-78.7 0a78.7 78.7 0 1 1 157.4 0a78.7 78.7 0 1 1 -157.4 0M-80.05 0a80.05 80.05 0 1 1 160.1 0a80.05 80.05 0 1 1 -160.1 0M-81.4 0a81.4 81.4 0 1 1 162.8 0a81.4 81.4 0 1 1 -162.8 0M-82.75 0a82.75 82.75 0 1 1 165.5 0a82.75 82.75 0 1 1 -165.5 0M-84.1 0a84.1 84.1 0 1 1 168.2 0a84.1 84.1 0 1 1 -168.2 0M-85.45 0a85.45 85.45 0 1 1 170.9 0a85.45 85.45 0 1 1 -170.9 0M-86.8 0a86.8 86.8 0 1 1 173.6 0a86.8 86.8 0 1 1 -173.6 0M-88.15 0a88.15 88.15 0 1 1 176.3 0a88.15 88.15 0 1 1 -176.3 0M-89.5 0a89.5 89.5 0 1 1 179 0a89.5 89.5 0 1 1 -179 0M-90.85 0a90.85 90.85 0 1 1 181.7 0a90.85 90.85 0 1 1 -181.7 0M-92.2 0a92.2 92.2 0 1 1 184.4 0a92.2 92.2 0 1 1 -184.4 0M-93.55 0a93.55 93.55 0 1 1 187.1 0a93.55 93.55 0 1 1 -187.1 0" fill="none" stroke="#ece4df" stroke-opacity=".062" stroke-width=".48"/>
+    <circle r="94" fill="url(#reflection)"/>
+    <circle r="119" fill="url(#polish)"/>
+    <g transform="rotate(8) translate(-114 0)">
+      <ellipse rx="9" ry="30" fill="url(#glint)" opacity=".52"/>
+      <ellipse rx="3" ry="10" fill="url(#glint)"/>
+    </g>
+    <g transform="rotate(19) translate(109 0)">
+      <ellipse rx="13" ry="44" fill="url(#fire)"/>
+      <ellipse rx="3" ry="12" fill="url(#glint)" opacity=".86"/>
+    </g>
+    <!-- Raised Talva mark. The top uses the original 60-unit logo geometry. -->
+    <g transform="rotate(-37) scale(2.32) translate(-27 -28)">
+      <use xlink:href="#talva" x="2.8" y="2.3" fill="#000" filter="url(#blur)"/>
+      <use xlink:href="#talva" x="1.62" y="1.22" fill="#8c3406" stroke="#120800" stroke-linejoin="round" stroke-width=".4"/>
+      <path fill="url(#bottom)" d="M5 20H47l1.62 1.22H6.62Z"/>
+      <path fill="url(#end)" d="M56 10l1.62 1.22-9 10-1.62-1.22Z"/>
+      <path fill="url(#bottom)" d="M3 35H36l1.62 1.22H4.62Z"/>
+      <path fill="url(#end)" d="M45 25l1.62 1.22-9 10-1.62-1.22Z"/>
+      <path fill="url(#bottom)" d="M2 50H26l1.62 1.22H3.62Z"/>
+      <path fill="url(#end)" d="M35 40l1.62 1.22-9 10-1.62-1.22Z"/>
+      <use xlink:href="#talva" fill="url(#metal)" stroke="url(#topBevel)" stroke-linejoin="round" stroke-width=".5"/>
+      <path d="M14 10H56M12 25H45M11 40H35" stroke="#ffe6c7" stroke-width=".39" opacity=".75"/>
+    </g>
+  </g>
+</svg>

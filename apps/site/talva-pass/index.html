@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Talva Pass | TALVA Devnet</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/talva-pass/studio.css">
+<script type="module" src="/talva-pass/studio.mjs"></script>
+</head>
+<body>
+<header><a href="/" class="brand"><img src="/brand/talva.svg" alt=""> TALVA</a><a href="/asset-studio/">Asset Studio</a></header>
+<main>
+<section class="intro">
+<p class="tag">WEB3 REFERENCE APP / DEVNET</p>
+<h1>Talva Pass<span>.</span></h1>
+<p>Hold a collectible. Share a specific right to use it without transferring ownership. The reference app checks a short-lived, app-bound proof from a disposable terminal wallet.</p>
+</section>
+<section class="panel">
+<h2><span>01</span> Connect local demo</h2>
+<p id="status" role="status">Checking the local development session…</p>
+<div id="launch" hidden>
+<pre>node apps/site/talva-pass/run.mjs TRUSTED_GENESIS</pre>
+<p>Run on a disposable loopback devnet with the exact genesis fingerprint obtained at initialization. Use the browser URL printed by the runner.</p>
+</div>
+<dl id="details" hidden></dl>
+</section>
+<section class="panel">
+<h2><span>02</span> Verify tournament entry</h2>
+<p>This reference does not connect to Chrome Wallet, import any vault or ask for recovery phrases. Keep the disposable terminal open while using this page.</p>
+<button type="button" id="issue" disabled>Issue challenge</button>
+<div id="ch" hidden>
+<label for="challenge">Challenge (public)</label>
+<input id="challenge" readonly spellcheck="false" autocomplete="off">
+<p>Copy this challenge into the terminal. Review the listed terms. After approval, copy only the reported transaction ID back here.</p>
+<form id="verify" autocomplete="off">
+<label for="tx">Exercise transaction ID</label>
+<input id="tx" type="text" pattern="[a-f0-9]{64}" minlength="64" maxlength="64" required spellcheck="false" placeholder="64 lowercase hexadecimal characters">
+<button type="submit" id="submit">Verify entry</button>
+</form>
+</div>
+<p id="result" role="status"></p>
+</section>
+</main>
+<footer>TALVA Devnet · Public test events · No real funds</footer>
+</body>
+</html>

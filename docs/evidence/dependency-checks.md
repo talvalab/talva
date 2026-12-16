@@ -1,0 +1,5 @@
+# Dependency checks
+
+- Contracts npm development graph: the initial audit reported vulnerable transitive `ws` and `tmp`. The lock now forces `ws` 8.23.0 and `tmp` 0.2.7 after compatibility testing. `npm audit` reported zero known advisories for the resulting lock in this run; all eight Solidity tests passed after a clean dependency install. Upstream direct Solidity/ethers releases and notices remain pinned.
+- Native wallet QR package: `npm audit` reported zero known advisories for its npm lock. This does not scan OpenSSL, the C++ compiler or Windows libraries.
+- Go: Go module hashes verified; Go tests and vet ran. Final v1.11.0 `govulncheck -mode=binary` exited 0 and reported zero known findings on the development binary. CometBFT was upgraded to v0.40.1; transitive pins removed Pion DTLS v2 and moved Pion DTLS v3, x/net and gRPC to fixed versions. See the [dependency decision](../architecture/dependency-matrix.md) and [verification ledger](../verification.md). Scanning the resolved graph is not an independent audit and cannot approve public launch.

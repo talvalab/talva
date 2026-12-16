@@ -1,0 +1,29 @@
+{
+  "name": "@talva/issuer-devnet",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.24.0 <25"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node compile.mjs",
+    "demo": "node demo.mjs",
+    "demo:vault": "node vaults/demo.mjs"
+  },
+  "devDependencies": {
+    "@ethereumjs/block": "10.1.3",
+    "@ethereumjs/common": "10.1.2",
+    "@ethereumjs/util": "10.1.2",
+    "@ethereumjs/vm": "10.1.2",
+    "@openzeppelin/contracts": "5.4.0",
+    "ethers": "6.16.0",
+    "qrcode": "1.5.4",
+    "solc": "0.8.35"
+  },
+  "overrides": {
+    "tmp": "0.2.7",
+    "ws": "8.23.0"
+  }
+}

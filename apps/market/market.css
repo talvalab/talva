@@ -1,0 +1,183 @@
+/* Trading surfaces share the network palette. Asks stay neutral, bids use the network accent. */
+:root{--surface:var(--paper);--ask:#505050;--edge-line:#dedede;--control:var(--panel);--subtle:var(--muted);--pad:20px}
+:root[data-theme=dark]{--surface:var(--panel);--ask:#d0d0d0;--edge-line:#383838;--control:#252525}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 var(--text);font-variant-numeric:tabular-nums}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border:none;border-radius:9px;background:none;padding:7px 12px;cursor:pointer;font-size:13px;font-weight:550}
+a{color:inherit;text-decoration:none}
+button:hover{background:var(--control)}
+button:disabled{opacity:.55;cursor:default}
+button.solid{background:var(--brand);color:var(--on-brand)}
+button.solid:not(:disabled):hover{opacity:.87}
+.outline{border:1px solid var(--hair)}
+.full{width:100%;min-height:46px;font-size:14px}
+header{background:var(--surface);border-bottom:1px solid var(--edge-line)}
+.wrap{max-width:1520px;padding-inline:clamp(14px,3.2vw,64px);margin:auto}
+.bar,.tools,.heading,.pair,.entry,.intro,.stats,.connection,.notice,.instrument,footer,.network,.network a{display:flex;align-items:center;gap:12px}
+.bar{min-height:68px;gap:44px}
+.brand img{display:block;width:123px;height:auto}
+.network{align-self:stretch;gap:28px}
+.network a{gap:5px;font-size:13px;color:var(--subtle);align-self:stretch;font-weight:550;border-block:2px solid transparent}
+.network a[aria-current]{color:var(--ink);border-bottom-color:var(--brand)}
+.network a:hover,footer a:hover{color:var(--accent)}
+.tools,.connection{margin-left:auto;gap:12px}
+#account{padding-inline:18px;border-radius:20px}
+#theme,#refresh,#close{width:40px;height:40px;padding:0;border-radius:50%}
+#refresh{border:1px solid var(--hair)}
+.notice{margin-top:18px;font-size:13px;color:var(--subtle)}
+.notice strong,.label{flex-shrink:0;background:var(--accent-wash);color:var(--accent);padding:4px 9px;border-radius:6px;white-space:nowrap;font-size:12px;font-weight:600}
+.intro{margin:20px 0 24px;gap:clamp(24px,4vw,80px)}
+.muted,.connection,footer,.pair>span:first-child{color:var(--subtle)}
+.small,.connection,footer{font-size:12px}
+.label{letter-spacing:.07em;text-transform:uppercase;font-size:10px}
+.instrument{gap:10px}
+.instrument .label{background:transparent;color:var(--subtle);border:1px solid var(--hair)}
+h1,h2,p{margin:0}
+h1{letter-spacing:-.045em;font-size:clamp(23px,2.3vw,36px);font-weight:600;line-height:1.25}
+h1 span{color:var(--subtle);font-weight:350}
+h2{font-size:17px;letter-spacing:-.025em;font-weight:600}
+.stats{gap:clamp(18px,3.5vw,66px);border-left:1px solid var(--hair);padding-left:clamp(24px,4vw,80px)}
+.stats b{display:block;font-size:20px;font-weight:580;letter-spacing:-.025em;overflow-wrap:anywhere}
+.stats>div:first-child b,.liquidity .pair .bid,.bid{color:var(--accent)}
+.stats>div:nth-child(2) b,.ask{color:var(--ask)}
+#state{display:flex;align-items:center;gap:9px;font:12px var(--mono);overflow-wrap:anywhere}
+#state:before{content:"";width:7px;height:7px;background:var(--subtle);border-radius:50%;flex-shrink:0}
+#state[data-online=true]:before{background:var(--gain)}
+.jump{display:none}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1.75fr) minmax(234px,.9fr) minmax(306px,1.08fr);grid-template-areas:"chart book ticket" "activity book ticket";grid-template-rows:auto 1fr}
+section,dialog{padding:var(--pad);border:1px solid var(--edge-line);border-radius:var(--radius);background:var(--surface);box-shadow:0 2px 4px rgb(0 0 0 / .02)}
+.chart{grid-area:chart}
+.book{grid-area:book}
+.ticket{grid-area:ticket;display:flex;flex-direction:column}
+.activity{grid-area:activity;padding-top:10px}
+.heading,.pair,.entry,footer{justify-content:space-between}
+.heading{margin-bottom:15px;min-height:36px}
+.switch{display:flex;background:var(--control);border-radius:10px;padding:3px}
+.switch button{min-height:32px;padding:5px 12px;font-size:12px;color:var(--subtle)}
+.switch button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 4px rgb(0 0 0 / .12);color:var(--ink);border-radius:8px}
+.sides button{flex:1;font-size:14px;min-height:39px}
+#buy[aria-pressed=true]{background:var(--accent-wash);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#sell[aria-pressed=true]{color:var(--ask);box-shadow:inset 0 0 0 1px var(--ask)}
+#plot{min-height:334px}
+#plot>svg,.graph-area svg{display:block;height:226px;margin:10px 0}
+.liquidity{margin-bottom:20px}
+.liquidity .pair{font-size:13px;font-weight:500}
+.liquidity b{font:600 15px var(--mono);letter-spacing:-.04em}
+.liquidity svg{display:block;margin-top:10px;border-radius:5px}
+.graph-area{display:grid;grid-template-columns:auto 1fr;column-gap:10px}
+.axis,.scale{font:11px var(--mono);color:var(--subtle)}
+.scale{height:226px;margin-top:10px;display:flex;flex-direction:column;justify-content:space-between;text-align:right}
+#plot .empty{min-height:310px;display:grid;place-content:center}
+#book{margin-top:8px}
+.pair{gap:6px;overflow-wrap:anywhere}
+#book>div.pair{border-block:1px solid var(--edge-line);padding:12px 5px;margin-block:7px;font-size:13px}
+.level{position:relative;display:flex;width:100%;padding:6px 8px;font:13px var(--mono);border-radius:3px;min-height:36px}
+.level:hover{outline:1px solid var(--hair)}
+.level[data-side=sell] span:first-of-type,.level[data-side=sell] svg{color:var(--accent)}
+.level[data-side=buy] span:first-of-type,.level[data-side=buy] svg{color:var(--ask)}
+.level span:first-of-type{font-weight:600}
+.bar-bg{position:absolute;inset:2px 0 2px auto;height:calc(100% - 4px);opacity:.115;pointer-events:none;border-radius:3px}
+label{display:block;font-size:13px;font-weight:520;margin-top:14px}
+select,.field,textarea{display:flex;background:var(--control);border:1px solid var(--edge-line);border-radius:10px;width:100%;margin-top:6px;padding:10px;min-height:43px}
+.field{align-items:center;padding:8px 12px;gap:8px}
+.field span{font-size:12px;color:var(--subtle)}
+input{background:none;flex:1;font:16px var(--mono);padding:0;border:0;outline:none}
+.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-wash)}
+#hint{margin-top:6px}
+#quote{margin:16px 0;padding-top:10px;border-top:1px solid var(--edge-line);font-size:13px}
+#quote .pair{margin:5px 0}
+#review{margin-top:auto}
+.pair b{font-weight:550;text-align:right}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--edge-line)}
+.tabs button{padding:5px 2px 10px;border-bottom:2px solid transparent;border-radius:0;font-size:13px;color:var(--subtle)}
+.tabs button[aria-pressed=true]{color:var(--accent);border-color:var(--brand)}
+.empty{font-size:13px;color:var(--subtle);text-align:center;padding:30px 8px}
+#rows{overflow:auto;max-height:205px}
+.entry,.balance{padding:12px 0;font-size:13px;flex-wrap:wrap}
+.entry+.entry,.balance+.balance{border-top:1px solid var(--edge-line)}
+.balance{display:grid;grid-template-columns:1fr 1.3fr 1.1fr;align-items:center;gap:12px}
+.balance .pair{flex-direction:column;align-items:flex-end;gap:3px}
+#status:not(:empty){padding:12px 15px;background:var(--control);border:1px solid var(--edge-line);border-radius:10px;color:var(--ink);margin-top:14px;font-size:13px}
+footer{margin:22px 0;flex-wrap:wrap}
+footer a{color:var(--ink)}
+dialog{width:min(500px,94vw);color:var(--ink);max-height:92dvh}
+dialog::backdrop{background:rgb(0 0 0 / .52);backdrop-filter:blur(6px)}
+dialog p{margin-block:12px;font-size:13px}
+#summary{font-size:14px;font-weight:600;color:var(--accent)}
+textarea,code{display:block;resize:vertical;font:13px/1.4 var(--mono);overflow-wrap:anywhere}
+code{background:var(--control);padding:12px;border-radius:8px}
+#copy{margin-top:8px}
+@media(max-width:1120px){
+ :root{--pad:16px}
+ .wrap{padding-inline:18px}
+ .intro{gap:21px}
+ .grid{grid-template-columns:minmax(0,1fr) minmax(290px,.8fr);grid-template-areas:"chart ticket" "book ticket" "book activity"}
+ .ticket{align-self:start}
+ .stats{padding-left:20px;gap:20px}
+}
+@media(min-width:761px) and (max-width:960px){
+ .intro{display:grid;grid-template-columns:auto 1fr}
+ .stats{grid-column:span 2;grid-row:2;border:none;padding:0;gap:50px}
+}
+@media(max-width:760px){
+ .wrap{padding-inline:14px}
+ .network{display:none}
+ .bar{gap:10px;min-height:62px}
+ .brand img{width:105px;height:auto}
+ .tools{gap:6px}
+ #account{padding-inline:12px;font-size:12px}
+ .intro{display:grid;grid-template-columns:auto 1fr;gap:14px 8px;margin:18px 0 10px}
+ .stats{grid-column:span 2;grid-row:2;width:100%;justify-content:space-between;border:none;padding:0;gap:8px}
+ .stats b{font-size:17px}
+ .instrument .label{display:none}
+ .connection{gap:6px}
+ .jump{display:flex;position:sticky;top:0;z-index:2;background:var(--paper);padding:6px 0 10px}
+ .jump a{flex:1;min-height:42px;display:grid;place-items:center;color:var(--subtle);font-size:13px;font-weight:600;border-bottom:1px solid var(--hair)}
+ .jump a:hover,.jump a:focus-visible{color:var(--accent);border-color:var(--brand)}
+ section{scroll-margin-top:60px}
+ .grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"chart" "ticket" "activity" "book";gap:12px}
+ #plot{min-height:240px}
+ #plot>svg,.graph-area svg,.scale{height:146px}
+ #plot .empty{min-height:228px}
+ .heading{margin-bottom:10px}
+ .notice{font-size:12px;gap:10px;margin-top:14px}
+ .level,button,.switch button,.sides button{min-height:44px}
+ .switch button{padding-inline:10px}
+ textarea,select{font-size:16px}
+ .tabs{gap:16px}
+ .tabs button{font-size:12px}
+}
+@media(max-width:490px){
+ :root{--pad:14px}
+ h2{font-size:16px}
+ .instrument{gap:6px}
+ .instrument img{width:27px;height:27px}
+ #state{font-size:11px}
+ #state:before{display:none}
+ .heading{flex-wrap:wrap;gap:6px}
+ .axis,.scale{font-size:10px}
+ .axis span:nth-child(even){display:none}
+}
+@media(max-width:405px){
+ .instrument img{width:22px;height:22px}
+ h1{font-size:20px}
+ .connection{gap:3px}
+ #account{padding-inline:9px;font-size:11px}
+ .brand img{width:94px}
+ .tools{gap:2px}
+ .intro{grid-template-columns:1fr auto}
+ .stats .small{font-size:11px}
+ .switch button{padding-inline:8px}
+}
+@media(max-width:355px){
+ .wrap{padding-inline:10px}
+ .notice{flex-wrap:wrap;gap:5px}
+ h1{font-size:17px}
+ h2{font-size:14px}
+ #state{font-size:10px}
+ .brand img{width:86px}
+ .axis,.scale{font-size:9px}
+ .tabs{gap:10px}
+}
