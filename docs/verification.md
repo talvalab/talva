@@ -1,5 +1,34 @@
 # Talva verification
 
+## Public website examples · 2026-12-16 UTC
+
+- On Windows AMD64 with Node 24.24.0, Python 3.13 and Chromium
+  160.0.8195.19, ran `python -B apps/public-web/check.py` with the
+  optional capture directory. All 12 pages passed at 320, 375, 390, 768,
+  920, 1024 and 1440 CSS pixels. Verified 18 example states, keyboard
+  selection, split totals, simulated order costs, theme changes and local
+  links. Checked the unscripted view separately at 320 px. Command copying
+  used a simulated clipboard. No terminal command runs from the website.
+- Built an empty output tree with `node apps/public-web/build.mjs`.
+  In WSL2 Ubuntu on linux/amd64, Go 1.27.5, set `TALVA_TEST_PUBLIC`
+  to the generated directory, `CGO_ENABLED=0`, `GOPROXY=off` and
+  `GOTOOLCHAIN=local`. From `services/web-origin` ran
+  `go test -count=1 -v ./...` (14 passes including TestPublicBuild)
+  and `go vet ./...` (passed).
+- Installed all six hosts as one release with the previous executable.
+  Verified every file against the build by SHA-256, then checked 90
+  pinned local HTTPS responses after the switch. The prior release
+  remained available for rollback. On 16 December at 19:54 UTC the same
+  90 public HTTPS responses matched the build, the 12 redirect checks
+  passed and six external requests for local counters returned 404.
+  The migration's temporary static copy and routes were removed.
+- Live Chromium checks followed each hero action, switched an example,
+  visited its guide and returned, opened and dismissed the mobile menu
+  and selected the light theme. All six domains passed. The examples use
+  fixed illustrations only. These checks cover one location and provide
+  no evidence of search ranking, public consensus, live settlement or
+  independent security review.
+
 ## Operator timing and release evidence · 2026-12-16
 
 - The operator now stamps its result after the TLS probes. The startup

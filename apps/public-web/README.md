@@ -14,6 +14,21 @@ form or dependency on the owner service.
 | talvafinance.com | How a paper order moves |
 | talva.net | Your first local devnet |
 
+## Interactive examples
+
+Each homepage links to its own `#example` section. Network follows a test
+transfer, Scan compares receipt outcomes, Wallet highlights changes to a
+request, Pay splits 100 test TLV, Finance matches a paper order against two
+fictional offers, and Developers previews local commands. The examples
+are fixed illustrations from [examples.mjs](examples.mjs). No request,
+approval, trade or payment is submitted. The copy button writes only the
+displayed command after a click. It cannot run commands.
+
+The three choices can be selected with a pointer, Enter, Space, the left
+and right arrow keys, Home or End. Without JavaScript, the three cases
+are displayed in sequence. Guides link back to each example and forward
+to the next guide.
+
 ## Build
 
 From the repository root with Node.js 24.24.0, choose a fresh output path.
@@ -42,9 +57,12 @@ The test generates fresh output in a temporary directory, intercepts all
 page requests, supplies only local files under the six hostnames and fails
 on other requests. It checks both routes on each site, one H1 per document,
 distinct titles and descriptions, canonical and Open Graph URLs, structured
-data, local pages and fragments, robots and sitemap consistency, six widths,
-theme switching, mobile menu controls, FAQ and rendering errors. Optional
-captures show the six homepages in 1440 px and 390 px viewports.
+data, local pages and fragments, robots and sitemap consistency, seven widths,
+theme switching, mobile menu controls, FAQ and rendering errors. It checks
+all example choices, the paper order totals, payment shares and navigation
+with JavaScript disabled. A test double exercises the copy control without
+writing to the system clipboard. Optional captures show the six homepages
+and example sections in 1440 px and 390 px viewports.
 
 ## Publish the static files separately
 
@@ -59,13 +77,11 @@ API proxy or application runtime to start.
   redirect for alternate addresses, and return HTTP 404 for absent content.
 - Preserve MIME types for CSS, JavaScript, SVG, WOFF2, XML and text. Use
   revalidation for assets because filenames are stable.
-- The browser check uses this policy. Frame restrictions require an HTTP
-  response header.
-
-```text
-Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
-```
-
+- The browser check mirrors the origin's Content Security Policy. The
+  HTML policy allows local styles, scripts, fonts and images. It also
+  includes the SHA-256 digest of the page's JSON-LD script, computed
+  from its exact UTF-8 bytes. See [the origin policy](../../services/web-origin/static.go).
+  Frame restrictions require an HTTP response header.
 - Keep private previews access-controlled. The generated public pages allow
   indexing. Each domain has an absolute canonical URL per page, JSON-LD,
   Open Graph and social metadata, a local image, `/robots.txt` and its own

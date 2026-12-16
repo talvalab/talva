@@ -2,6 +2,7 @@ import {copyFileSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {isAbsolute,join,relative,resolve} from 'node:path'
 import {products} from './catalog.mjs'
 import {stack} from './art.mjs'
+import {exampleFor} from './examples.mjs'
 
 const source=import.meta.dirname
 const brand=join(source,'../../packages/brand')
@@ -21,30 +22,39 @@ function render(site,guide=false){
   const title=guide?site.guide+' | '+name:site.title
   const description=guide?intro:summary
   const image=origin+'tlv-512.png'
+  const example=exampleFor(site,esc)
+  const guideLink='https://'+host+'/guide/'
+  const related=products[(products.indexOf(site)+1)%products.length]
   const structured={
     '@context':'https://schema.org','@graph':[
       {'@type':'Organization','@id':'https://talvachain.com/#publisher',name:'Neuronix LTD',url:'https://talvachain.com/'},
       {'@type':'WebSite','@id':origin+'#website',url:origin,name,inLanguage:'en',publisher:{'@id':'https://talvachain.com/#publisher'}},
+      ...(guide?[{'@type':'BreadcrumbList','@id':guideLink+'#breadcrumbs',itemListElement:[
+        {'@type':'ListItem',position:1,name,item:origin},
+        {'@type':'ListItem',position:2,name:site.guide,item:guideLink}
+      ]}]:[]),
       {'@type':'WebPage','@id':canonical+'#page',url:canonical,name:title,description,inLanguage:'en',
+        ...(guide?{breadcrumb:{'@id':guideLink+'#breadcrumbs'}}:{}),
         isPartOf:{'@id':origin+'#website'},primaryImageOfPage:{'@type':'ImageObject',url:image,width:512,height:512}}
     ]
   }
   const mark=`<a class="brand" href="${href(home,site)}" aria-label="Talva Network home"><img src="/talva.svg" width="38" height="38" alt="">TALVA</a>`
   const nav=products.map(item=>`<a href="${href(item,site)}"${item===site?' aria-current="'+(guide?'location':'page')+'"':''}>${item.label}</a>`).join('')
-  const cta=`<a class="primary" href="/guide/">Read the guide ${arrow}</a>`
-  const seeAll=`<a class="secondary down" href="#explore">Explore Talva ${arrow}</a>`
+  const cta=`<a class="primary down" href="#example">${example.action} ${arrow}</a>`
+  const guideButton=`<a class="secondary" href="/guide/">Read the guide ${arrow}</a>`
   const overview=`<section class="hero wrap" aria-labelledby="product">
     <div class="intro"><p class="eyebrow status">Development preview</p>
       <h1 id="product" class="name name-${site.label}">${name.replace('Talva ','Talva<br>').replace('TalvaScan','Talva<wbr>Scan')}<span>.</span></h1>
       <p class="summary">${esc(summary)}</p>
-      <div class="actions">${cta}${seeAll}</div>
+      <div class="actions">${cta}${guideButton}</div>
     </div>
     <div class="visual"><img src="/layers.svg" alt="" width="740" height="610" fetchpriority="high"></div>
   </section>
   <div class="strip"><div class="wrap">
     <p><b>Mainnet has not launched.</b> This preview uses no real funds. Never enter a private key or recovery phrase.</p>
-    <a href="#questions" class="down">FAQ ${arrow}</a>
+    <div class="shortcuts"><a href="#explore" class="down">Ecosystem ${arrow}</a><a href="#questions" class="down">FAQ ${arrow}</a></div>
   </div></div>
+  ${example.html}
   <section class="section wrap" id="explore" aria-labelledby="explore-title">
     <p class="eyebrow">The ecosystem</p><h2 id="explore-title">Explore Talva<span>.</span></h2>
     <div class="tiles">${products.map((item,i)=>`<a class="tile" href="${site===item?'/guide/':href(item,site)}">
@@ -60,6 +70,7 @@ function render(site,guide=false){
     <div class="thesis"><a class="back" href="/">${arrow} ${name}</a>
       <p class="eyebrow status">Development guide</p>
       <h1>${esc(site.guide)}<span>.</span></h1><p class="summary">${esc(intro)}</p>
+      <a class="guide-action" href="/#example">${example.action} ${arrow}</a>
     </div>
     <div class="reading">${parts.map(([heading,body,cmd],i)=>`<section>
       <p class="index">${number(i)} / 03</p>
@@ -67,7 +78,10 @@ function render(site,guide=false){
       ${cmd?'<pre><code>'+esc(cmd)+'</code></pre>':''}
     </section>`).join('')}
     <p class="note"><b>Private development only.</b> Talva mainnet has not launched. Never use real funds, private keys or recovery phrases in a test environment.</p>
-    <a class="secondary down" href="/#questions">${name} FAQ ${arrow}</a></div>
+    <a class="secondary down" href="/#questions">${name} FAQ ${arrow}</a>
+    <a class="next-guide" href="https://${related.host}/guide/"><span class="index">Next guide · ${related.label}</span>
+      <span>${esc(related.guide)} ${arrow}</span></a>
+    </div>
   </article>`
   return `<!doctype html>
 <html lang="en">
@@ -132,7 +146,7 @@ function build(out){
     for(const file of ['tlv-512.png',...new Set(products.map(item=>item.mark+'.svg'))])copyFileSync(join(brand,file),join(folder,file))
     const url='https://'+site.host+'/'
     const write=(name,data)=>writeFileSync(join(folder,name),data,{flag:'wx'})
-    write('layers.svg',stack(readFileSync(join(brand,site.mark+'.svg'),'utf8')))
+    write('layers.svg',stack(readFileSync(join(brand,site.mark+'.svg'),'utf8'),site.label))
     write('index.html',render(site))
     write('guide/index.html',render(site,true))
     write('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${url}sitemap.xml\n`)
