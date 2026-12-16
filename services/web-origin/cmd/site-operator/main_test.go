@@ -7,6 +7,14 @@ import (
 	"testing"
 )
 
+func TestObservationIncludesStartup(t *testing.T) {
+	out := response{Time: 10, Sites: []site{{Until: 11, Stats: &counters{Since: 11}}, {Until: 100}}}
+	out.complete(11)
+	if out.Time < out.Sites[0].Stats.Since || out.Sites[0].Until != 0 || out.Sites[1].Until != 100 {
+		t.Fatal("inconsistent completion time")
+	}
+}
+
 func TestCumulativeStats(t *testing.T) {
 	ok := `{"since":100,"requests":5,"blocked":2,"limited":1,"degraded":1,"maintenance":2}`
 	if s := decodeStats(strings.NewReader(ok), 101); s == nil || s.Blocked != 2 {

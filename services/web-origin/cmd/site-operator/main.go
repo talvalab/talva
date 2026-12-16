@@ -174,6 +174,17 @@ func probe(d string, row *site) int {
 	return result.StatusCode
 }
 
+// A socket-activated origin can start a second after the first request.
+// Record completion time after all probes so its start never appears in the future.
+func (out *response) complete(now int64) {
+	out.Time = now
+	for i := range out.Sites {
+		if out.Sites[i].Until <= now {
+			out.Sites[i].Until = 0
+		}
+	}
+}
+
 func main() {
 	if os.Geteuid() == 0 || len(os.Args) != 1 {
 		os.Exit(1)
@@ -207,6 +218,7 @@ func main() {
 	for range names {
 		<-done
 	}
+	out.complete(time.Now().Unix())
 	if json.NewEncoder(os.Stdout).Encode(out) != nil {
 		os.Exit(6)
 	}

@@ -1,5 +1,27 @@
 # Talva verification
 
+## Operator timing and release evidence · 2026-12-16
+
+- The operator now stamps its result after the TLS probes. The startup
+  regression test covers a counter start time later than the request time
+  and a pause that expired during sampling. In WSL2 Ubuntu 24.04.3 with
+  Go 1.27.5, from `services/web-origin`, the six generated sites supplied
+  through `TALVA_TEST_PUBLIC`, `CGO_ENABLED=0 go test -count=1 ./...`,
+  `go vet ./...` and `CGO_ENABLED=1 go test -race -count=1 ./...`
+  passed. The ten origin and four operator tests are separate from the
+  336 Node tests.
+- [Linux development verification](https://github.com/talvalab/talva/actions/runs/49861895765)
+  passed after the origin counters were added. The
+  [Windows devnet package run](https://github.com/talvalab/talva/actions/runs/49860234594)
+  passed on the preceding wallet source. The package is unsigned and
+  intended exclusively for development. No production wallet was issued.
+- The local resolver subsequently returned addresses for all six domains.
+  The same 42 public paths and both redirects per domain passed using
+  the default resolver. A later infrastructure replacement used a temporary
+  static copy of the same public files at the edge. While such a copy is
+  active it does not reflect origin counters, administrative pauses or live
+  chain data. It must be removed following origin verification.
+
 ## Information website release · 2026-12-16
 
 The six [information domains](../apps/public-web/README.md) were deployed as
