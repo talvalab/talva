@@ -57,6 +57,7 @@ def check(out,capture):
         page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
         page.set_default_timeout(4000)
         titles,descriptions=set(),set()
+        screenshots=set()
         for host in HOSTS:
             base='https://'+host+'/'
             sitemap=ElementTree.parse(out/host/'sitemap.xml')
@@ -64,6 +65,9 @@ def check(out,capture):
             assert locations==[base,base+'guide/']
             assert (out/host/'robots.txt').read_text()==f'User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n'
             ElementTree.parse(out/host/'layers.svg')
+            png=(out/host/'preview.png').read_bytes()
+            assert png.startswith(bytes.fromhex('89504e470d0a1a0a')) and len(png)<=2**21
+            screenshots.add(hashlib.sha256(png).digest())
             for url in locations:
                 static.goto(url)
                 assert static.locator('#links').is_visible()
@@ -83,6 +87,14 @@ def check(out,capture):
                 descriptions.add(page.locator('meta[name=description]').get_attribute('content'))
                 data = json.loads(page.locator('script[type="application/ld+json"]').text_content())
                 assert data['@graph'][-1]['url']==url
+                assert page.locator('meta[property="og:image"]').get_attribute('content')==base+'preview.png'
+                assert page.locator('img[src="/preview.png"]').first.evaluate('img=>img.naturalWidth===img.width || (img.naturalWidth===+img.getAttribute("width") && img.naturalHeight===+img.getAttribute("height"))')
+                if url==base:
+                    page.locator('[data-zoom]').click()
+                    assert page.locator('dialog').is_visible()
+                    page.keyboard.press('Escape')
+                    assert not page.locator('dialog').is_visible()
+                    page.evaluate('window.scrollTo(0,0)')
                 if url!=base:
                     assert data['@graph'][-2]['@type']=='BreadcrumbList'
                     assert data['@graph'][-2]['itemListElement'][-1]['item']==url
@@ -91,13 +103,15 @@ def check(out,capture):
                     link=urlsplit(target)
                     if target=='https://github.com/talvalab/talva':
                         continue
-                    assert link.scheme=='https' and link.hostname in HOSTS and link.path in ('/','/guide/'),target
+                    assert link.scheme=='https' and link.hostname in HOSTS and link.path in ('/','/guide/','/preview.png'),target
                     if link.fragment:
                         content=(out/link.hostname/link.path.strip('/')/'index.html').read_text(encoding='utf8')
                         assert f'id="{link.fragment}"' in content
                 for width in [1440,1024,920,768,390,375,320]:
                     page.set_viewport_size(dict(width=width,height=920))
                     if capture and width in (1440,390) and url==base:
+                        page.evaluate("document.activeElement.blur(); window.scrollTo(0,0)")
+                        page.mouse.move(0, 0)
                         page.screenshot(path=capture/f'{host}-{width}.png')
                         page.locator('#example').screenshot(path=capture/f'{host}-example-{width}.png')
                         page.evaluate("window.scrollTo(0,0)")
@@ -115,6 +129,8 @@ def check(out,capture):
                             if host=='talvapay.com':
                                 shares=page.locator('.sample:visible meter').evaluate_all('ms=>ms.map(m=>m.value)')
                                 assert len(shares)==index+2 and sum(shares)==100
+                                amounts=page.locator('.sample:visible dd').all_inner_texts()
+                                assert [float(x.split()[0]) for x in amounts]==[12*share/100 for share in shares]
                             if host=='talvafinance.com':
                                 assert page.locator('.sample:visible dd').last.inner_text()==['0.00 TTUSD','4.08 TTUSD','10.38 TTUSD'][index]
                         page.keyboard.press('ArrowLeft')
@@ -138,7 +154,7 @@ def check(out,capture):
                     assert page.evaluate('window.copiedCommand')=='make bootstrap'
                 assert not errors,errors
             print('PASS',host,flush=True)
-        assert len(titles)==len(descriptions)==12
+        assert len(titles)==len(descriptions)==12 and len(screenshots)==6
         browser.close()
 
 if __name__=='__main__':

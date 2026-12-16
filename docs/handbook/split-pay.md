@@ -57,7 +57,7 @@ Open the private URL printed by this process. Anyone with access to that session
 authorize one capped test payment. Keep it out of logs, shared chat and screenshots.
 The normal split site has no access to this signer.
 
-1. Choose two or three of the registered recipients and allocate at most 20 test TLV.
+1. Use the three fixed recipients shown in the browser and allocate at most 20 test TLV.
 2. Review the amounts and the fee limit. Cancel to edit. Review expires after two minutes.
 3. Confirm once. The terminal process signs using its temporary key. The session expires
    after 20 minutes. Check the four observations and open the transaction in TalvaScan.

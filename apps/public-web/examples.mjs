@@ -41,12 +41,12 @@ const examples = {
   },
   Pay: {
     action: 'Try a split',
-    heading: 'Split 100 test TLV',
-    intro: 'Choose a recipient count. Each plan groups all shares into one contract call. The network fee is separate from the 100 TLV payout.',
+    heading: 'Split 12 test TLV',
+    intro: 'Choose a recipient count. Each plan groups all shares into one contract call. The network fee is separate from the 12 TLV payout.',
     cases: [ [50,50], [50,30,20], [40,30,20,10] ].map(shares => [
-      shares.length + ' people', 'Payout plan', shares.reduce((sum,n)=>sum+n,0) + ' test TLV',
+      shares.length + ' people', 'Payout plan', '12 test TLV',
       'Every recipient must be registered. The payments succeed or revert together. No funds move in this example.',
-      shares.map((amount,index)=>['Recipient ' + (index+1), amount + ' TLV', amount])
+      shares.map((amount,index)=>['Recipient ' + (index+1), (12 * amount / 100) + ' TLV', amount])
     ])
   },
   Finance: {

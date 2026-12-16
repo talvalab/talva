@@ -187,3 +187,125 @@ pre button{font:550 13px Geist,Arial,sans-serif;color:var(--ink);border:1px soli
  html{scroll-behavior:auto}
  a,button,.tile,.next-guide svg,.guide-action svg{transition:none}
 }
+
+/* Six product surfaces share the navigation, type, palette and accessible controls. */
+.lead{min-width:0;padding-block:clamp(52px,5.8vw,96px)}
+.lead h1{font-size:clamp(60px,7.1vw,116px);line-height:.96;margin:22px 0;letter-spacing:-.06em}
+.lead>*,.market-title>*,.product-view>*{min-width:0}
+.hardware,.capture img{display:block;width:100%;height:auto}
+.capture{position:relative;display:block;color:var(--ink)}
+.capture img{border-radius:15px;box-shadow:0 0 0 1px var(--line)}
+.capture>span{position:absolute;bottom:14px;right:14px;width:42px;height:42px;display:grid;place-items:center;background:#131314ef;border:1px solid #525252;color:white;border-radius:50%}
+.capture:hover>span{background:var(--brand);color:black}
+dialog{width:fit-content;max-width:min(94vw,1460px);max-height:96dvh;border:1px solid var(--line);border-radius:16px;padding:0;background:var(--tile);color:var(--ink);margin:auto}
+dialog::backdrop{background:#000c;backdrop-filter:blur(9px)}
+dialog img{display:block;width:auto;height:auto;max-width:92vw;max-height:80dvh;object-fit:contain;margin:auto}
+.zoom-header,.directory a,.market-lead figcaption,.pay-flow ol{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.zoom-header{padding:8px 16px;font-size:14px}
+.zoom-header button{padding:10px;flex-shrink:0}
+body:has(dialog[open]){overflow:hidden}
+.product-view,.product-stamp,.net-lead,.wallet-lead,.pay-lead,.market-title,.dev-lead,.scan-lead{display:grid;align-items:center}
+.product-view{grid-template-columns:32fr 60fr;gap:8%;border-top:1px solid var(--line)}
+.product-view h2,.product-stamp h2{font-size:clamp(35px,3.65vw,61px);line-height:1.05}
+.product-view .summary{margin:20px 0 28px;font-size:18px}
+.product-stamp{padding:25px 5%;grid-template-columns:37fr 50fr;gap:8%;border-top:1px solid var(--line)}
+.product-stamp a{margin-top:24px}
+.net-lead{grid-template-columns:47fr 53fr;padding-block:clamp(26px,3vw,68px)}
+.net-lead h1{font-size:clamp(76px,8.8vw,132px)}
+.net-art{background:radial-gradient(closest-side,var(--glow),transparent)}
+.net-art img{width:110%;margin-left:-4%}
+.directory{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.directory a{padding:20px 10px 20px 0;justify-content:flex-start;color:var(--ink);font-size:16px}
+.directory a:hover{color:var(--accent)}
+.directory small{font:12px monospace;color:var(--accent)}
+.scan-lead{grid-template-columns:1fr 35%;gap:4%;padding-block:24px}
+.scan-lead .summary{max-width:55ch}
+.scan-deck{background:var(--tile);border-top:1px solid var(--line)}
+.scan-deck .example{padding-block:44px;border:0}
+.scan-deck .sample{background:var(--paper);border-radius:12px;padding:28px 36px}
+.scan-deck .sample h3{font:550 clamp(28px,2.55vw,42px)/1.15 Consolas,monospace}
+.scan-deck .sample dl{margin:14px 0}
+.scan-deck .sample dl>div{padding:8px 0}
+.scan-deck h2{font-size:clamp(34px,3vw,50px)}
+.wallet-lead{grid-template-columns:46fr 47fr;gap:7%;padding-block:55px}
+.phone-frame{min-height:610px;padding:26px 0;display:grid;place-items:center;position:relative;isolation:isolate}
+.phone-frame:before{content:"";position:absolute;height:98%;width:100%;z-index:-1;background:radial-gradient(ellipse closest-side,#ff7b00 12%,#fd6d00a8 45%,transparent 95%);mask-image:radial-gradient(#000 1px,transparent 1.6px);mask-size:6px 6px}
+.phone-frame:after{content:"";z-index:-2;position:absolute;width:86%;aspect-ratio:1;background:linear-gradient(140deg,#ff903b,#ff6a00 65%,#c44000);border-radius:50%;box-shadow:0 0 120px var(--glow)}
+.phone-frame .capture{width:clamp(230px,20vw,288px);border:8px solid #0e0e10;border-radius:32px;box-shadow:0 0 0 1px #686868,0 0 0 4px #2d2d2d,0 26px 44px #0008}
+.phone-frame img{border-radius:24px}
+.wallet-copy h1{font-size:clamp(62px,8vw,119px)}
+.micro{font-size:13px;margin-top:22px;color:var(--muted)}
+.pay-lead{grid-template-columns:1fr 45%;gap:3%;border-bottom:1px solid var(--line)}
+.pay-lead h1{font-size:clamp(53px,6vw,98px);max-width:12ch;text-wrap:balance}
+.pay-flow{background:radial-gradient(closest-side,var(--glow),transparent)}
+.pay-flow ol{list-style:none;padding:0;margin:6px 5%;font:500 15px Consolas,monospace;color:var(--accent)}
+.market-lead{padding-block:clamp(45px,5vw,75px)}
+.market-title{grid-template-columns:56fr 40fr;gap:4%}
+.market-title h1{font-size:clamp(62px,7vw,100px);margin-bottom:0}
+.market-title .actions{margin-top:20px}
+.market-lead figure{margin:40px 0 0;background:#141415;padding:0 10px 10px;border-radius:16px;border:1px solid #383838;box-shadow:0 32px 84px var(--glow)}
+.market-lead figcaption{padding:13px 10px;color:#ccc;font-size:14px}
+.market-lead figcaption strong{font:14px Consolas,monospace;color:#ff8329}
+.market-lead .capture img{border-radius:7px}
+.dev-lead{grid-template-columns:minmax(170px,19%) 1fr;gap:5%;align-items:start}
+.dev-lead aside{display:grid;align-content:start;gap:2px;border-right:1px solid var(--line);padding-right:22px;min-height:485px}
+.dev-lead aside a{padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:15px}
+.dev-lead aside a:hover{color:var(--accent)}
+.dev-lead aside .index{margin-bottom:22px}
+.dev-lead h1{font-size:clamp(52px,5.8vw,92px)}
+.dev-lead .summary{max-width:58ch}
+.dev-lead .example{width:100%;display:block;padding:32px 0 0;border:none}
+.dev-lead .example .example-copy h2,.dev-lead .example .eyebrow,.dev-lead .example-copy .summary{position:absolute;width:1px;height:1px;overflow:hidden;margin:0;clip-path:inset(50%)}
+.dev-lead .choices{padding:0;border:0;margin-bottom:15px}
+.dev-lead .sample{border-radius:12px;padding:24px 30px}
+.dev-lead .sample h3{font-size:30px}
+.dev-lead .sample .cap{margin-bottom:4px}
+.dev-lead .sample pre{margin:20px 0;background:#090909;color:#ff8b38}
+.dev-lead .sample pre button{color:white;border-color:#666}
+.dev-lead .sample dl{display:flex;margin:14px 0 0;gap:26px;flex-wrap:wrap}
+.dev-lead .sample dl>div{padding:0;border:0;font-size:14px}
+.guide-shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;margin:32px auto 0}
+.guide-shot.portrait{width:min(178px,70%)}
+.thesis:has(.guide-shot){position:static}
+@media(max-width:1020px){
+ .lead h1{font-size:clamp(48px,7vw,76px)}
+ .phone-frame{min-height:0}
+ .pay-lead h1{font-size:clamp(42px,5.6vw,68px)}
+ .market-title .actions,.lead .actions{gap:8px}
+ .lead .primary,.lead .secondary{font-size:14px;padding:0 12px;gap:6px}
+ .market-title{grid-template-columns:44fr 50fr}
+ .product-view{grid-template-columns:36fr 58fr;gap:6%}
+}
+@media(max-width:760px){
+ .lead:not(.scan-lead),.market-title,.product-view,.product-stamp{grid-template-columns:minmax(0,1fr);gap:30px}
+ .lead{padding:44px 0}
+ .lead h1,.wallet-copy h1{font-size:clamp(47px,13vw,78px)}
+ .net-lead h1{font-size:clamp(60px,17vw,92px)}
+ .net-art img{width:100%;margin:0}
+ .directory a{display:grid;gap:5px;font-size:13px}
+ .directory a:last-child{padding-right:0}
+ .scan-lead{display:block;position:relative}
+ .scan-lead .summary{max-width:100%}
+ .scan-lead .hardware{display:none}
+ .scan-deck .example{padding-block:32px}
+ .scan-deck .sample,.dev-lead .sample{padding:19px}
+ .phone-frame{grid-row:2}
+ .phone-frame:after{max-width:400px}
+ .phone-frame .capture{width:216px}
+ .pay-lead h1{font-size:clamp(42px,12vw,74px)}
+ .pay-flow ol{font-size:13px}
+ .product-stamp{padding:36px 0 50px}
+ .product-stamp .hardware{max-width:255px;margin:auto}
+ .market-lead figcaption{font-size:12px;flex-wrap:wrap}
+ .market-lead figure{margin-top:26px}
+ .market-title{gap:18px}
+ .dev-lead aside{min-height:0;padding:0;border:0;grid-row:2;display:flex;flex-wrap:wrap;gap:0 16px}
+ .dev-lead aside span{display:none}
+ .dev-lead aside a{font-size:14px}
+ .dev-lead .sample dl{gap:5px 18px}
+ .dev-lead h1{font-size:clamp(42px,13.7vw,72px)}
+ .lead .primary,.lead .secondary{font-size:13px;padding:0 10px;gap:5px}
+ .lead .actions svg{width:15px}
+ .guide-shot{max-width:470px}
+ .zoom-header{font-size:12px}
+}

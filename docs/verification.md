@@ -1,5 +1,63 @@
 # Talva verification
 
+## Product screenshots and developer documentation · 2026-12-17 Tbilisi
+
+### Public interfaces
+
+- Windows x64, Python 3.13, Node 24.24.0, Playwright Chromium
+  160.0.8195.19. Ran `python -B apps/public-web/capture.py` against
+  disposable loopback services. Captured six app interfaces. The network
+  and explorer were disconnected, the mobile companion was offline, the
+  market used a paper book, and no account signed anything. A 100 TLV
+  example exceeded the local planner's available rehearsal amount. The
+  revised 12 test TLV example displayed 6, 3.6 and 2.4 for the three
+  recipients. No transaction or receipt was produced.
+- Ran `node apps/public-web/build.mjs` with a new output directory and
+  `python -B apps/public-web/check.py` with a capture directory. Both pages
+  on every host passed at 320, 375, 390, 768, 920, 1024 and 1440 px. The
+  check opened and dismissed the image viewer, decoded the source images,
+  checked all six image digests were distinct and reconciled the payout
+  amounts. The [gallery](screenshots/talva/README.md) uses browser captures
+  from this build. A screenshot records a rendered interface only.
+- WSL2 Ubuntu on linux/amd64, Go 1.27.5, `CGO_ENABLED=0`, `GOPROXY=off`,
+  `GOTOOLCHAIN=local`, `TALVA_TEST_PUBLIC` set to that generated directory.
+  In `services/web-origin`, `go test -count=1 -v ./...` passed ten server
+  and four operator tests. `go vet ./...` and the trimmed build passed.
+  A trailing carriage return in a shell command affected the first digest
+  report. A separate SHA-256 check verified the executable.
+- Deployed the matched static HTTPS server and 96 files together.
+  Confirmed the previous release before switching, then checked all 96
+  responses through pinned local TLS. At 21:24 UTC on 16 December, all 96
+  public responses matched the source bytes, HTTP and www redirects passed
+  on all six domains, and six external requests for private counters returned
+  404. Live Chromium opened both routes for every host, checked the repository
+  links and screenshot controls, cycled through all 18 cases at mobile width
+  and selected the light theme. This was one external vantage point.
+
+### Documentation checks
+
+- Windows x64, Node 24.24.0. `node packages/sdk/test.ts` passed. A one-off
+  `node --input-type=module -` harness exercised the two JavaScript snippets
+  from the [client chapter](handbook/21-build-a-client.md) with mocked fetch
+  and a synthetic genesis file. Checked four GETs, the amount round trip,
+  response shape and refusals for altered genesis data, inconsistent RPC
+  identity and an unexpected validator count. No live RPC or Bash setup was
+  used for this check.
+- `node services/payments/offline-cli.mjs demo` returned `signed-unsettled`
+  with duplicate recording false. `node --test apps/site/split/model.test.mjs services/payments/merchant.test.mjs`
+  passed 11 tests. Three selected cases each passed with
+  `node --test --test-name-pattern="exact signed request|edited fields|signed lifecycle" services/payments/signed-invoice.test.mjs`
+  and `node --test --test-name-pattern="native offline body|expired, conflicting|malformed or mismatched" services/payments/offline.test.mjs`.
+  The payment tutorial's calculation reproduced 6 + 3.6 + 2.4 = 12.
+  Changing the final percentage to 19 rejected the 99% total. These tests
+  used synthetic inputs. They provide no settlement evidence.
+- Python 3.13 inspected 256 local links and image references across the
+  repository and documentation landing pages, three new chapters, both
+  screenshot indexes and the public web README. All targets resolved with
+  exact filename case. The two Mermaid diagrams were checked structurally,
+  including participant references. Visual rendering in a Markdown viewer
+  was not part of that check.
+
 ## Public website examples · 2026-12-16 UTC
 
 - On Windows AMD64 with Node 24.24.0, Python 3.13 and Chromium

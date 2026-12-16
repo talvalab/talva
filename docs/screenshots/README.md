@@ -1,5 +1,7 @@
 # Historical screenshot gallery
 
+**[Current Talva app screenshots and desktop and mobile websites](talva/README.md)**
+
 These images predate Talva and retain the names and ticker of the builds shown.
 For the current interface, see [TalvaScan](../../apps/site/preview-en.png)
 and the [Talva site directory](../operations/sites.md).

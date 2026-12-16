@@ -59,7 +59,7 @@ export const products = [
     intro:'Explore a single atomic distribution of test TLV to a group of registered recipients on a private devnet.',
     parts:[
       ['Define the recipients','A development split accepts two to eight registered accounts. Choose equal amounts, exact allocations or percentages. Review every destination before approving the plan.'],
-      ['Reconcile the total','If three recipients split 100 test TLV in shares of 50%, 30% and 20%, their allocations are 50, 30 and 20. Check the sum and the network fee separately.'],
+      ['Reconcile the total','If three recipients split 12 test TLV in shares of 50%, 30% and 20%, their allocations are 6, 3.6 and 2.4 TLV. Check the sum and the network fee separately.'],
       ['Check the shared result','The distribution uses one contract call. The planned transfers succeed together or revert together. Setup and account registration can require additional transactions.']
     ],
     faq:[

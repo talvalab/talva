@@ -77,5 +77,19 @@ for (const pre of document.querySelectorAll('pre')) {
   }
   pre.append(copy)
 }
+const viewer = document.querySelector('dialog')
+if (viewer?.showModal) {
+  for (const link of document.querySelectorAll('[data-zoom]')) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      viewer.showModal()
+    })
+  }
+  viewer.querySelector('button').onclick = () => viewer.close()
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close()
+  })
+}
 menu.hidden = theme.hidden = false
 root.classList.add('js')

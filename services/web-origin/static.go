@@ -21,6 +21,7 @@ var domains = []string{"talvachain.com", "talvascan.com", "talvawallet.com", "ta
 var files = map[string]string{
 	"index.html": "text/html; charset=utf-8", "guide/index.html": "text/html; charset=utf-8",
 	"site.css": "text/css; charset=utf-8", "site.js": "text/javascript; charset=utf-8",
+	"preview.png": "image/png",
 	"robots.txt": "text/plain; charset=utf-8", "sitemap.xml": "application/xml; charset=utf-8",
 	"geist.woff2": "font/woff2", "Geist-OFL.txt": "text/plain; charset=utf-8",
 	"tlv-512.png": "image/png", "talva.svg": "image/svg+xml", "scan.svg": "image/svg+xml",

@@ -1,8 +1,36 @@
-# Talva Network (TLV)
+# Talva Network · TLV
 
-Neuronix LTD develops Talva Network. Its native coin is **TLV**. The local network uses proof of stake, delegation and validator rewards. TalvaScan reads blocks, transactions and validator data.
+[**Documentation**](docs/README.md) · [**Screenshots**](docs/screenshots/talva/README.md) · [Run locally](docs/handbook/01-start.md) · [Architecture](docs/architecture/system-tour.md) · [SDK tutorial](docs/handbook/21-build-a-client.md) · [Payments](docs/handbook/22-payment-lifecycle.md)
 
-**Local development release only. Do not use real keys or funds. No public network was launched.**
+Neuronix LTD develops Talva, a local blockchain for testing payments and digital assets. Follow a TLV transfer from a wallet to a block, read the receipt in TalvaScan and compare the result with a locally verified proof.
+
+**Development network only.** The six websites are public. The blockchain runs on a private devnet with disposable keys and test balances. Never use real funds or keys.
+
+[![Six Talva websites, including the explorer, wallet, payment planner, market and developer tools](docs/screenshots/talva/overview.png)](docs/screenshots/talva/README.md)
+
+## Inside the applications
+
+| Split a test payment | Inspect a paper order |
+| --- | --- |
+| [![Split 12 TLV between three recipients](docs/screenshots/talva/pay.png)](docs/screenshots/talva/pay.png) | [![Talva paper trading view](docs/screenshots/talva/finance.png)](docs/screenshots/talva/finance.png) |
+| [Follow the payment lifecycle](docs/handbook/22-payment-lifecycle.md) | [Understand the order book](docs/handbook/10-market.md) |
+
+| Read the network state | Explore local blocks |
+| --- | --- |
+| [![Talva local network overview](docs/screenshots/talva/network.png)](docs/screenshots/talva/network.png) | [![Disconnected TalvaScan explorer](docs/screenshots/talva/scan.png)](docs/screenshots/talva/scan.png) |
+| [Trace a transfer](docs/architecture/system-tour.md) | [Build a read-only client](docs/handbook/21-build-a-client.md) |
+
+[Mobile wallet screenshot](docs/screenshots/talva/wallet.png) · [Developer library screenshot](docs/screenshots/talva/developers.png) · [All 18 application, desktop and mobile views](docs/screenshots/talva/README.md)
+
+## Where to begin
+
+| Goal | Path through the documentation |
+| --- | --- |
+| Understand the protocol | [System overview and diagrams](docs/architecture/system-tour.md) → [Node](chain/README.md) → [Talva Proof](docs/handbook/talva-proof.md) |
+| Build your first integration | [Local setup](docs/handbook/01-start.md) → [GET-only client](docs/handbook/21-build-a-client.md) → [SDK](packages/sdk/README.md) |
+| Review a wallet request | [Mobile companion](apps/wallet-mobile/README.md) → [Browser connector](apps/wallet-extension/README.md) → [Desktop signer](apps/wallet-desktop/README.md) |
+| Test merchant payments | [Invoice and receipt](docs/handbook/22-payment-lifecycle.md) → [Split allocation](docs/handbook/split-pay.md) → [Offline state](services/payments/offline.md) |
+| Evaluate the release | [Verification log](docs/verification.md) → [Threat model](docs/security/threat-model.md) → [Mainnet readiness](docs/operations/mainnet-readiness.md) |
 
 ## Talva websites
 

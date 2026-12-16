@@ -1,5 +1,10 @@
 # Talva static HTTPS origin
 
+Each release includes a matching executable and six generated websites. The
+current allowlist includes `/preview.png` for an individual product capture on
+each host. This makes 16 files per host, 96 in total. The older 15-file
+bundle needs its own older executable. Retain the previous pair for rollback.
+
 This Linux process serves the six informational sites from
 [the public build](../../apps/public-web/build.mjs). It has no public API,
 administration page, account database, RPC proxy, wallet, seed or signing

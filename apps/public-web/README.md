@@ -18,7 +18,7 @@ form or dependency on the owner service.
 
 Each homepage links to its own `#example` section. Network follows a test
 transfer, Scan compares receipt outcomes, Wallet highlights changes to a
-request, Pay splits 100 test TLV, Finance matches a paper order against two
+request, Pay splits 12 test TLV, Finance matches a paper order against two
 fictional offers, and Developers previews local commands. The examples
 are fixed illustrations from [examples.mjs](examples.mjs). No request,
 approval, trade or payment is submitted. The copy button writes only the
@@ -28,6 +28,20 @@ The three choices can be selected with a pointer, Enter, Space, the left
 and right arrow keys, Home or End. Without JavaScript, the three cases
 are displayed in sequence. Guides link back to each example and forward
 to the next guide.
+
+## Capture the application interfaces
+
+The published site uses a different PNG for each product. The [gallery](../../docs/screenshots/talva/README.md) includes the underlying development app, a desktop page and a mobile page for each website. The application images are checked in so CI builds require no running app.
+
+To refresh the six source images from the repository root, use the project Node toolchain, installed mobile QR dependencies, Python, Playwright and Chromium. Run the following in a disposable environment with no production services.
+
+```sh
+python -B apps/public-web/capture.py
+```
+
+This starts temporary loopback web servers. The RPC and application URLs point to an unused local port. The mobile page goes offline before the sample amount is entered. There is no connection to a signer or real network. The split planner must show 6, 3.6 and 2.4 test TLV. Inspect each output for private information before publication.
+
+Build the site after capture and run the checks below. The desktop and mobile captures for the gallery use the generated site. Keep the origin binary and site bundle together when deploying or rolling back. The new pages require the matching origin with `/preview.png` in its static file list.
 
 ## Build
 
