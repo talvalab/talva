@@ -2,12 +2,14 @@
 package main
 
 import (
+	"bytes"
 	"crypto/tls"
 	"crypto/x509"
 	"encoding/json"
 	"encoding/pem"
 	"errors"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"os"
@@ -23,10 +25,63 @@ var names = []string{"talvachain.com", "talvascan.com", "talvawallet.com", "talv
 
 const directory = "/srv/talva/pauses"
 
+type counters struct {
+	Since       int64  `json:"since"`
+	Requests    uint64 `json:"requests"`
+	Blocked     uint64 `json:"blocked"`
+	Limited     uint64 `json:"limited"`
+	Degraded    uint64 `json:"degraded"`
+	Maintenance uint64 `json:"maintenance"`
+}
+
+func decodeStats(body io.Reader, now int64) *counters {
+	buf, err := io.ReadAll(io.LimitReader(body, 1025))
+	if err != nil || len(buf) > 1024 {
+		return nil
+	}
+	// Canonical schema is restricted to six integer counters. No reflected text.
+	raw := map[string]*uint64{}
+	if json.Unmarshal(buf, &raw) != nil || len(raw) != 6 {
+		return nil
+	}
+	for _, k := range []string{"since", "requests", "blocked", "limited", "degraded", "maintenance"} {
+		if raw[k] == nil {
+			return nil
+		}
+	}
+	var result counters
+	decoder := json.NewDecoder(bytes.NewReader(buf))
+	decoder.DisallowUnknownFields()
+	if decoder.Decode(&result) != nil || result.Since <= 0 || result.Since > now || result.Blocked > result.Requests ||
+		result.Limited > result.Blocked || result.Maintenance > result.Requests-result.Blocked ||
+		result.Degraded > result.Requests-result.Blocked-result.Maintenance {
+		return nil
+	}
+	return &result
+}
+
+func stats(client *http.Client, domain string) *counters {
+	req, err := http.NewRequest(http.MethodGet, "https://127.0.0.1:443/_talva_health", nil)
+	if err != nil {
+		return nil
+	}
+	req.Host = domain
+	r, err := client.Do(req)
+	if err != nil {
+		return nil
+	}
+	defer r.Body.Close()
+	if r.StatusCode != 200 {
+		return nil
+	}
+	return decodeStats(r.Body, time.Now().Unix())
+}
+
 type site struct {
-	Host   string `json:"host"`
-	Until  int64  `json:"until"`
-	Status int    `json:"status"`
+	Stats  *counters `json:"stats,omitempty"`
+	Host   string    `json:"host"`
+	Until  int64     `json:"until"`
+	Status int       `json:"status"`
 }
 type response struct {
 	Time  int64  `json:"time"`
@@ -86,7 +141,7 @@ func paused(dir, d string, now int64) int64 {
 	return ts
 }
 
-func probe(d string) int {
+func probe(d string, row *site) int {
 	// The exact leaf certificate copied by the administrator is our private trust anchor.
 	b, err := os.ReadFile("/etc/talva/public/" + d + ".crt")
 	if err != nil {
@@ -115,6 +170,7 @@ func probe(d string) int {
 		return 0
 	}
 	result.Body.Close()
+	row.Stats = stats(client, d)
 	return result.StatusCode
 }
 
@@ -142,7 +198,9 @@ func main() {
 	done := make(chan int, len(names))
 	for i, d := range names {
 		go func() {
-			out.Sites[i] = site{d, paused(directory, d, now), probe(d)}
+			row := site{Host: d, Until: paused(directory, d, now)}
+			row.Status = probe(d, &row)
+			out.Sites[i] = row
 			done <- i
 		}()
 	}

@@ -17,6 +17,7 @@ HOSTS = {
 }
 LIMIT = 8192
 TIMEOUT = 55
+COUNTS = ("requests", "blocked", "limited", "degraded", "maintenance")
 
 
 def require(condition):
@@ -58,11 +59,18 @@ def snapshot(raw):
     require(type(data["sites"]) is list and len(data["sites"]) == len(HOSTS))
     rows = {}
     for row in data["sites"]:
-        require(type(row) is dict and set(row) == {"host", "until", "status"})
+        require(type(row) is dict and set(row) - {"stats"} == {"host", "until", "status"})
         host, until, code = row["host"], row["until"], row["status"]
         require(host in HOSTS and host not in rows)
         require(type(until) is int and 0 <= until <= now + 300)
         require(type(code) is int and (code == 0 or 100 <= code <= 599))
+        stats = row.get("stats")
+        if stats is not None:
+            require(type(stats) is dict and set(stats) == {"since", *COUNTS})
+            require(type(stats["since"]) is int and 0 < stats["since"] <= now)
+            require(all(type(stats[k]) is int and 0 <= stats[k] < 2**64 for k in COUNTS))
+            require(stats["limited"] <= stats["blocked"] <= stats["requests"])
+            require(stats["blocked"] + stats["degraded"] + stats["maintenance"] <= stats["requests"])
         rows[host] = row
     return {"time": now, "sites": [rows[h] for h in HOSTS]}
 
@@ -130,6 +138,11 @@ def utc(value):
     return datetime.fromtimestamp(value, timezone.utc).strftime("%H:%M:%S UTC")
 
 
+def count_text(value):
+    # Keep the activity table compact. The CLI always returns exact integers.
+    return f"{value:,}" if value < 100_000_000 else f"≈{value:.3g}"
+
+
 def desktop():
     import tkinter as tk
     bg, card, muted, ink = "#101113", "#1c1d20", "#b9bbc2", "#f6f6f7"
@@ -157,10 +170,34 @@ def desktop():
     label(header, "Website operations", ink, 22, True).grid(sticky="w")
     refresh = button(header, "Refresh status", lambda: update(), True)
     refresh.grid(column=1, row=0, rowspan=2)
-    label(root, "Origin checks only. A pause affects all visitors to one website and its www alias. "
-          "Validators and funds stay independent.", muted).grid(sticky="w", pady=(5, 18))
-    table = tk.Frame(root, bg=bg)
-    table.grid(sticky="ew")
+    tabs = tk.Frame(root, bg=bg)
+    tabs.grid(sticky="w", pady=(12, 4))
+    guide = label(root, "", muted)
+    guide.grid(sticky="w", pady=(3, 10))
+    pages = tk.Frame(root, bg=bg)
+    pages.grid(sticky="ew")
+    pages.columnconfigure(0, weight=1)
+    table = tk.Frame(pages, bg=bg)
+    activity = tk.Frame(pages, bg=bg)
+
+    def show(panel):
+        for tab, page in ((controls_tab, table), (activity_tab, activity)):
+            if panel is page:
+                page.grid(row=0, column=0, sticky="ew")
+                tab.configure(bg="#472d1b", fg=orange)
+            else:
+                page.grid_remove()
+                tab.configure(bg="#32343a", fg=ink)
+        guide.configure(text=(
+            "A pause affects all visitors to one website and its www alias. Validators and funds stay independent."
+            if panel is table else
+            "Origin totals since restart. Blocked includes rate limits. A refusal alone does not prove an attack."
+        ))
+
+    controls_tab = button(tabs, "Site controls", lambda: show(table))
+    activity_tab = button(tabs, "Origin activity", lambda: show(activity))
+    controls_tab.pack(side="left", padx=(0, 6))
+    activity_tab.pack(side="left")
     table.columnconfigure(1, weight=1)
     for i, title in enumerate(("SERVICE", "DOMAIN", "ORIGIN", "PAUSE UNTIL", "CONTROL")):
         label(table, title, muted, 9, True).grid(column=i, row=0, sticky="ew", padx=10, pady=5)
@@ -178,6 +215,37 @@ def desktop():
         control.configure(width=12, state="disabled")
         control.pack(padx=10, pady=8)
         cells[host] = (*row[2:], control)
+    activity.columnconfigure(0, weight=1)
+    headings = ("DOMAIN  /  SINCE (UTC)", "REQUESTS", "BLOCKED", "RATE LIMITED", "UNPLANNED 5XX", "MAINTENANCE")
+    for i, title in enumerate(headings):
+        color = orange if i in (2, 3) else red if i == 4 else muted
+        field = label(activity, title, color, 9, True)
+        field.configure(anchor="e" if i else "w")
+        field.grid(column=i, row=0, sticky="ew", padx=8, pady=5)
+    metrics = {}
+    for index, host in enumerate(HOSTS, 1):
+        fields = []
+        for col in range(len(headings)):
+            field = label(activity, "", ink, 10, bold=bool(col))
+            field.configure(bg=card, width=12 if col else 22, anchor="e" if col else "w",
+                            justify="left", padx=8, pady=7)
+            field.grid(column=col, row=index, sticky="nsew", pady=1)
+            fields.append(field)
+        metrics[host] = fields
+    label(activity, "Cloudflare can filter or cache traffic before it reaches the origin. "
+          "A dash means no data. Use --status for exact counts.", muted, 9).grid(
+              column=0, columnspan=len(headings), sticky="w", pady=(10, 0))
+
+    def show_counts(host, stats=None):
+        meta, *values = metrics[host]
+        stamp = datetime.fromtimestamp(stats["since"], timezone.utc).strftime("%Y-%m-%d %H:%M:%S") if stats else "—"
+        meta.configure(text=host + "\n" + stamp)
+        for field, key in zip(values, COUNTS):
+            value = stats[key] if stats else None
+            color = {"blocked": orange, "limited": orange, "degraded": red}.get(key, ink)
+            field.configure(text=count_text(value) if value is not None else "—", fg=color if value else muted)
+
+    show(table)
     note = label(root, "", muted)
     note.grid(sticky="ew", pady=(18, 3))
     label(root, "Windows device key   /   talvaops   /   Server time in UTC   /   CDN responses may differ", muted, 9).grid(sticky="w")
@@ -217,6 +285,8 @@ def desktop():
 
     def update(action="status", target=None, typed=None):
         refresh.configure(state="disabled")
+        for host in HOSTS:
+            show_counts(host)
         for status, until, control in cells.values():
             status.configure(text="Checking…", fg=muted)
             until.configure(text="—")
@@ -242,6 +312,7 @@ def desktop():
             now = data["time"]
             for row in data["sites"]:
                 host, code = row["host"], row["status"]
+                show_counts(host, row.get("stats"))
                 status, until, control = cells[host]
                 paused = row["until"] > now
                 observed = code == (503 if paused else 200)

@@ -18,7 +18,8 @@ class DeviceKey(paramiko.ECDSAKey):
         ps=Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
         out=subprocess.run([ps,"-NoProfile","-NonInteractive","-File",Path(__file__).with_name("device-key.ps1"),
                             "-Operation",action,"-Name",self.label],
-                           input=base64.b64encode(raw)+b"\n",stdout=subprocess.PIPE,check=True,timeout=50)
+                           input=base64.b64encode(raw)+b"\n",stdout=subprocess.PIPE,check=True,timeout=50,
+                           creationflags=subprocess.CREATE_NO_WINDOW)
         return base64.b64decode(out.stdout.strip(),validate=True)
 
     def __init__(self,label,create=False):

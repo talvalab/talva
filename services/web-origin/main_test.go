@@ -55,7 +55,7 @@ func testServer(t *testing.T) (*origin, string) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { root.Close() })
-	return &origin{pages, root, new(budget)}, dir
+	return newOrigin(pages, root), dir
 }
 
 func request(t *testing.T, s *origin, method, host, sni, path string, status int) *httptest.ResponseRecorder {
@@ -258,6 +258,21 @@ func TestLoopbackHTTPS(t *testing.T) {
 			t.Fatalf("%v: code %d, read %v", test, res.StatusCode, err)
 		}
 	}
+	probe, err := http.NewRequest("GET", "https://"+ln.Addr().String()+healthPath, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	probe.Host = host
+	res, err := client.Do(probe)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != 200 || res.Header.Get("Cache-Control") != "no-store" {
+		t.Fatal("no protected snapshot")
+	}
+	expected := totals{Since: origin.stats[host].snapshot().Since, Requests: 3, Blocked: 1}
+	verifySnapshot(t, res.Body, expected)
 }
 
 func TestPublicBuild(t *testing.T) {

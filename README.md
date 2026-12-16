@@ -15,6 +15,8 @@ Neuronix LTD develops Talva Network. Its native coin is **TLV**. The local netwo
 | [Talva Finance](https://talvafinance.com/) | Paper trading and order flow |
 | [Talva Developers](https://talva.net/) | How to start a private development network |
 
+[Static HTTPS origin](services/web-origin/README.md) · [Website operations on Windows](services/web-origin/owner.md) · [Deployment and recovery](docs/operations/public-information.md)
+
 These six websites are informational. Their [static build and browser checks](apps/public-web/README.md) run separately from the interactive development apps. The pages contain no key entry form, wallet installer or live payment endpoint. Read [mainnet readiness](docs/operations/mainnet-readiness.md) before evaluating the protocol.
 
 ## Rehearse the 20 local scenarios

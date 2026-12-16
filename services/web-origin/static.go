@@ -35,6 +35,16 @@ type origin struct {
 	pages   map[string]map[string]asset
 	pauses  *os.Root
 	traffic *budget
+	stats   map[string]*tally
+}
+
+func newOrigin(pages map[string]map[string]asset, pauses *os.Root) *origin {
+	o := &origin{pages: pages, pauses: pauses, traffic: new(budget), stats: make(map[string]*tally, len(pages))}
+	since := time.Now().Unix()
+	for host := range pages {
+		o.stats[host] = &tally{counts: totals{Since: since}}
+	}
+	return o
 }
 
 const basePolicy = "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'"
@@ -132,7 +142,9 @@ func (o *origin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	h.Set("Cross-Origin-Opener-Policy", "same-origin")
 	h.Set("Cross-Origin-Resource-Policy", "same-origin")
 	h.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
+	status, planned := 200, false
 	fail := func(code int) {
+		status = code
 		h.Set("Connection", "close")
 		http.Error(w, http.StatusText(code), code)
 	}
@@ -140,9 +152,25 @@ func (o *origin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	apex := strings.TrimPrefix(host, "www.")
 	site, ok := o.pages[apex]
 	if !ok || r.TLS == nil || strings.ToLower(r.TLS.ServerName) != host {
+		if r.URL.Path == healthPath {
+			fail(404)
+			return
+		}
 		fail(421)
 		return
 	}
+	stats := o.stats[apex]
+	if r.URL.Path == healthPath {
+		if host != apex || !localRead(r) {
+			stats.record(404, false)
+			fail(404)
+			return
+		}
+		h.Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(stats.snapshot())
+		return
+	}
+	defer func() { stats.record(status, planned) }()
 	if !o.traffic.take(time.Now()) {
 		h.Set("Retry-After", "1")
 		fail(429)
@@ -170,11 +198,13 @@ func (o *origin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if delay := remaining(o.pauses, apex, time.Now().Unix()); delay > 0 {
+		planned = true
 		h.Set("Retry-After", strconv.FormatInt(delay, 10))
 		fail(503)
 		return
 	}
 	if apex != host || path != r.URL.Path {
+		status = 308
 		h.Set("Location", "https://"+apex+path)
 		w.WriteHeader(308)
 		return

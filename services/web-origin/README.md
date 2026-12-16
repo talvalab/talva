@@ -1,7 +1,7 @@
 # Talva static HTTPS origin
 
 This Linux process serves the six informational sites from
-[the public build](../../apps/public-web/build.mjs). It has no dynamic API,
+[the public build](../../apps/public-web/build.mjs). It has no public API,
 administration page, account database, RPC proxy, wallet, seed or signing
 authority. Only `GET` and `HEAD` are supported.
 
@@ -13,8 +13,8 @@ outside the checkout supplied by the operator in `PUBLIC`, run the following.
 ```sh
 export CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off
 node ../../apps/public-web/build.mjs "${PUBLIC:?set an empty build directory}"
-TALVA_TEST_PUBLIC="$PUBLIC" go test -count=1 -v .
-go vet .
+TALVA_TEST_PUBLIC="$PUBLIC" go test -count=1 -v ./...
+go vet ./...
 go build -trimpath -o web-origin .
 ```
 
@@ -66,6 +66,52 @@ The process limits concurrent accepted connections to 128 and shares a
 Overload can affect every site. Maintain independent edge controls.
 The service sets deadlines and a 16 KiB header limit. It has no client
 access logs. Startup and listener errors go to stderr.
+
+## Local health counters
+
+For each apex, the process keeps one set of cumulative counters in RAM.
+The apex and its www alias share those counters. To inspect exactly one
+site from the host, send `GET /_talva_health` with no query string or body.
+Use the bare apex for both TLS SNI and HTTP Host. Preserve certificate
+verification. The following local example expects the operator's trusted
+certificate authority bundle in `ORIGIN_CA`.
+
+```sh
+curl --noproxy '*' --fail --silent --show-error \
+  --resolve talvachain.com:443:127.0.0.1 --cacert "$ORIGIN_CA" \
+  https://talvachain.com/_talva_health
+```
+
+The direct TCP peer and local destination must both be `127.0.0.1`.
+The server ignores forwarded addresses and Cloudflare identity headers.
+Requests from the edge receive the ordinary 404 response, even when a
+client claims to be local. A successful read returns only the following
+six fields as JSON with `Cache-Control: no-store`. It bypasses the shared
+request budget and remains available during planned pauses. Successful
+diagnostic reads leave every counter unchanged.
+
+| Field | Meaning |
+| --- | --- |
+| `since` | Unix seconds at initialization of the in-memory observation window |
+| `requests` | Total HTTP requests reaching the site handler after host and SNI validation, including GET, HEAD, other methods, redirects and 404s |
+| `blocked` | Responses with status 400, 405 or 429 |
+| `limited` | 429 responses already included in blocked |
+| `degraded` | 5xx responses other than a recognized maintenance pause |
+| `maintenance` | Planned 503 responses during an active temporary pause |
+
+Snapshots are consistent per site. Compare deltas only within a single
+window. Restarting the service resets every counter. No source address,
+client identifier, URL, request header or body is retained. A blocked
+request can reflect a routine mistake. A successful HTTP response cannot
+establish that a client received the entire page. The counters exclude
+cached responses served by the edge, rejected TCP peers, failed TLS
+handshakes and HTTP errors generated before the site handler runs.
+Continue checking external reachability and origin availability separately.
+
+Loopback access is a host boundary. Any local process permitted to connect
+can read these aggregates. Restrict local access to trusted operators and
+monitoring services. Never forward this path through a local proxy or
+tunnel or publish these counters in a public page.
 
 ## Temporary maintenance
 

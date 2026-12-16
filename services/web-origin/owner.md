@@ -26,6 +26,32 @@ Startup performs a single read. **Refresh status** retrieves a new
 snapshot of all six sites. Times are UTC from the origin. The view
 does not update automatically.
 
+## Read origin activity
+
+Open **Origin activity** to compare cumulative counts per domain since
+the origin process started. The timestamp under each domain marks the
+start of that observation window. Switching views uses the last snapshot
+and issues no commands. **Refresh status** fetches a new snapshot.
+
+| Column | Origin observation |
+| --- | --- |
+| Requests | Requests counted for that domain and its www alias, including HTTP probes |
+| Blocked | HTTP 400, 405 and 429 responses |
+| Rate limited | HTTP 429 responses already included in Blocked |
+| Unplanned 5xx | Server errors outside an intentional maintenance response |
+| Maintenance | HTTP 503 responses issued during a planned pause |
+
+Cloudflare can serve or filter requests before they reach the origin.
+The origin counters cannot establish intent, identify an attacker or
+measure all edge traffic. They contain no IP addresses or request content.
+Neither a refusal nor a service failure triggers an automatic pause.
+
+A dash means a counter is unavailable. Older servers can report status
+without counters. A zero is a reported count. A restart resets the
+counters, so compare snapshots only when their start times agree.
+`--status` retains the exact integer values including large counts that
+the desktop view rounds for display.
+
 ## Pause and verify
 
 1. Select **Pause 5 min** for one domain. Check the domain carefully,

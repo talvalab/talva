@@ -197,7 +197,7 @@ func serve() error {
 		return err
 	}
 	defer pauses.Close()
-	return launch(ln, ranges, cfg, &origin{pages, pauses, new(budget)})
+	return launch(ln, ranges, cfg, newOrigin(pages, pauses))
 }
 
 func launch(ln net.Listener, ranges []netip.Prefix, cfg *tls.Config, handler http.Handler) error {
